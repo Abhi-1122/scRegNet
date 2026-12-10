@@ -5,7 +5,7 @@ Branch: `winter-work` (cut from `complete-grn-inference`). The earlier log is in
 
 New sections go at the bottom.
 
-**Status (live):** 2026-12-10 21:25: steps 0-1 done; step 2 + 3 runs going (ada 4 GPUs: 225 scRegNet runs; laptop: 360 runs of our models, then 75 scRegNet hESC runs).
+**Status (live):** 2026-12-11 01:00: steps 0-3 done, all 660 runs finished (no crashes). Waiting for the user's review before candidate 4 or a second round.
 
 ---
 
@@ -69,3 +69,55 @@ beats scRegNet at 20-40%.
   Popularity loses 0.04-0.07 within-TF from 74% to 20% of labels and 0.07-0.13 at 10%, so
   "same score at 20%" is not trivial. Expression alone ranks targets at chance. Logistic
   regression on TF rate + popularity reproduces 0.872 AUROC on hESC at 0.743 (as in M26).
+- 2026-12-11 00:50: **Steps 2-3 done.** 660 runs (11 arms x 4 cells x 5 fractions x 3 seeds;
+  ada 225, laptop 435), with no crashes. Full tables: `analysis/out/w24_report.txt`, plus the
+  summary in `results.txt`. Within-TF AUROC, mean of 3 seeds:
+
+  | Model | frac | hESC | hHEP | mESC | mHSC-E |
+  |---|---|---|---|---|---|
+  | gene popularity (step 0) | 0.743 | 0.707 | 0.784 | 0.761 | 0.713 |
+  | scRegNet (`sc`) | 0.743 | 0.684 | 0.787 | 0.766 | 0.721 |
+  | SAGE + Geneformer + pair inputs (`herogfpf`) | 0.743 | **0.760** | 0.782 | **0.832** | **0.783** |
+  | pair MLP, no graph (`mlppf`) | 0.743 | 0.738 | 0.783 | 0.814 | 0.748 |
+  | scRegNet | 0.4 | 0.638 | 0.771 | 0.756 | 0.698 |
+  | `herogfpf` | 0.4 | **0.722** | 0.762 | **0.800** | **0.734** |
+  | `mlppf` | 0.4 | 0.713 | 0.761 | 0.798 | 0.725 |
+  | gene popularity | 0.2 | 0.648 | 0.713 | 0.723 | 0.648 |
+  | scRegNet | 0.2 | 0.621 | 0.717 | 0.739 | 0.640 |
+  | `herogfpf` | 0.2 | 0.669 | **0.734** | **0.773** | **0.706** |
+  | `mlppf` | 0.2 | **0.673** | 0.733 | 0.771 | 0.693 |
+  | scRegNet | 0.1 | 0.583 | 0.654 | 0.700 | 0.634 |
+  | `mlppf` | 0.1 | **0.628** | **0.711** | **0.741** | **0.689** |
+
+  Findings:
+  1. **scRegNet does no better than gene popularity at any fraction.** Its within-TF AUROC stays
+     within 0.03 of the popularity baseline in every cell, from 0.743 down to 0.1 (e.g. at 0.2:
+     0.621/0.717/0.739/0.640 vs 0.648/0.713/0.723/0.648). Its AUROC tracks logistic regression on
+     TF rate + popularity (0.877/0.902/0.925/0.919 vs 0.872/0.897/0.922/0.915 at 0.743).
+  2. **scRegNet puts almost no weight on expression.** Shuffling expression across cells
+     (`scperm`) or replacing it with random features (`scrand`) changes within-TF AUROC by at most
+     0.026 at every fraction and often raises it (hESC 0.743: 0.709/0.708 vs 0.684). Dropping the
+     graph and expression entirely (`scgfonly`, Geneformer embedding only) matches `sc` (within
+     0.04 at every point; better at 0.1 on hHEP and mHSC-E). Removing Geneformer (`scnogf`) costs
+     0.01-0.03 on hHEP and mESC. On mHSC-E it fails to train (best validation epoch 5-75 in 11 of
+     15 runs, within-TF 0.39-0.61), so the mHSC-E `sc - scnogf` gap measures a failure to train, not
+     Geneformer's contribution.
+  3. **Our models beat scRegNet at every fraction on hESC, mESC and mHSC-E.** `herogfpf` vs `sc`,
+     paired Wilcoxon over TFs: +0.04 to +0.08 on hESC (p <= 0.016), +0.034 to +0.066 on mESC
+     (p <= 4e-4) and +0.036 to +0.067 on mHSC-E (p <= 1.1e-4). On hHEP they tie from 0.743 to 0.4
+     (-0.005 to -0.009, p >= 0.096) and win at 0.2 (+0.017, p = 0.011) and 0.1 (+0.050, p = 1.4e-4).
+     The no-graph `mlppf` is within 0.035 of `herogfpf` and at 0.1 is best or within 0.001 of best
+     in every cell.
+  4. **Label efficiency.** With 40% of the labels, `herogfpf` beats scRegNet trained on the full
+     74% on hESC (0.722 vs 0.684), mESC (0.800 vs 0.766) and mHSC-E (0.734 vs 0.721), but not on
+     hHEP (0.762 vs 0.787). With 20% it does so only on mESC (0.773 vs 0.766). Our models also stay
+     above popularity at 0.2 by +0.02 to +0.06 and at 0.1 by +0.02 to +0.08; scRegNet stays within 0.03 of it.
+  5. **Expression helps our models mainly when labels are scarce.** `mlppf - mlpnox` (expression
+     nodes + Pearson/Spearman inputs vs motif + Geneformer + degree only): mESC +0.020 to +0.032 at
+     every fraction; hESC +0.001 down to 0.4, +0.011 at 0.2, +0.048 at 0.1; hHEP and mHSC-E -0.012
+     to -0.003 down to 0.2, +0.006 and +0.017 at 0.1. Much of our models' lead over popularity at
+     high fractions is therefore not expression (`mlpnox` at 0.743 on hESC is 0.738 vs popularity
+     0.707). The graph models' own reliance on expression was not measured (no shuffled-expression
+     arm for `hero*`).
+  6. Seed variance of scRegNet is large on hESC (full: within-TF 0.627-0.725 across seeds, best
+     epoch 100-535), which is why `sc` is higher at 0.6 than at 0.743 there.
