@@ -1,0 +1,75 @@
+w24_hESC_full_sc_s0 --cell_type hESC --seed 42 --split_seed 0 --epochs 600 --eval_interval 5 --refit 1
+w24_hESC_full_sc_s1 --cell_type hESC --seed 43 --split_seed 1 --epochs 600 --eval_interval 5 --refit 1
+w24_hESC_full_sc_s2 --cell_type hESC --seed 44 --split_seed 2 --epochs 600 --eval_interval 5 --refit 1
+w24_hESC_full_scnogf_s0 --cell_type hESC --seed 42 --split_seed 0 --epochs 600 --eval_interval 5 --refit 1 --scfm 0
+w24_hESC_full_scnogf_s1 --cell_type hESC --seed 43 --split_seed 1 --epochs 600 --eval_interval 5 --refit 1 --scfm 0
+w24_hESC_full_scnogf_s2 --cell_type hESC --seed 44 --split_seed 2 --epochs 600 --eval_interval 5 --refit 1 --scfm 0
+w24_hESC_full_scperm_s0 --cell_type hESC --seed 42 --split_seed 0 --epochs 600 --eval_interval 5 --refit 1 --feat cellperm
+w24_hESC_full_scperm_s1 --cell_type hESC --seed 43 --split_seed 1 --epochs 600 --eval_interval 5 --refit 1 --feat cellperm
+w24_hESC_full_scperm_s2 --cell_type hESC --seed 44 --split_seed 2 --epochs 600 --eval_interval 5 --refit 1 --feat cellperm
+w24_hESC_full_scrand_s0 --cell_type hESC --seed 42 --split_seed 0 --epochs 600 --eval_interval 5 --refit 1 --feat rand
+w24_hESC_full_scrand_s1 --cell_type hESC --seed 43 --split_seed 1 --epochs 600 --eval_interval 5 --refit 1 --feat rand
+w24_hESC_full_scrand_s2 --cell_type hESC --seed 44 --split_seed 2 --epochs 600 --eval_interval 5 --refit 1 --feat rand
+w24_hESC_f60_sc_s0 --cell_type hESC --seed 42 --split_seed 0 --label_frac 0.6 --frac_seed 0 --epochs 600 --eval_interval 5 --refit 1
+w24_hESC_f60_sc_s1 --cell_type hESC --seed 43 --split_seed 1 --label_frac 0.6 --frac_seed 1 --epochs 600 --eval_interval 5 --refit 1
+w24_hESC_f60_sc_s2 --cell_type hESC --seed 44 --split_seed 2 --label_frac 0.6 --frac_seed 2 --epochs 600 --eval_interval 5 --refit 1
+w24_hESC_f60_scnogf_s0 --cell_type hESC --seed 42 --split_seed 0 --label_frac 0.6 --frac_seed 0 --epochs 600 --eval_interval 5 --refit 1 --scfm 0
+w24_hESC_f60_scnogf_s1 --cell_type hESC --seed 43 --split_seed 1 --label_frac 0.6 --frac_seed 1 --epochs 600 --eval_interval 5 --refit 1 --scfm 0
+w24_hESC_f60_scnogf_s2 --cell_type hESC --seed 44 --split_seed 2 --label_frac 0.6 --frac_seed 2 --epochs 600 --eval_interval 5 --refit 1 --scfm 0
+w24_hESC_f60_scperm_s0 --cell_type hESC --seed 42 --split_seed 0 --label_frac 0.6 --frac_seed 0 --epochs 600 --eval_interval 5 --refit 1 --feat cellperm
+w24_hESC_f60_scperm_s1 --cell_type hESC --seed 43 --split_seed 1 --label_frac 0.6 --frac_seed 1 --epochs 600 --eval_interval 5 --refit 1 --feat cellperm
+w24_hESC_f60_scperm_s2 --cell_type hESC --seed 44 --split_seed 2 --label_frac 0.6 --frac_seed 2 --epochs 600 --eval_interval 5 --refit 1 --feat cellperm
+w24_hESC_f60_scrand_s0 --cell_type hESC --seed 42 --split_seed 0 --label_frac 0.6 --frac_seed 0 --epochs 600 --eval_interval 5 --refit 1 --feat rand
+w24_hESC_f60_scrand_s1 --cell_type hESC --seed 43 --split_seed 1 --label_frac 0.6 --frac_seed 1 --epochs 600 --eval_interval 5 --refit 1 --feat rand
+w24_hESC_f60_scrand_s2 --cell_type hESC --seed 44 --split_seed 2 --label_frac 0.6 --frac_seed 2 --epochs 600 --eval_interval 5 --refit 1 --feat rand
+w24_hESC_f40_sc_s0 --cell_type hESC --seed 42 --split_seed 0 --label_frac 0.4 --frac_seed 0 --epochs 600 --eval_interval 5 --refit 1
+w24_hESC_f40_sc_s1 --cell_type hESC --seed 43 --split_seed 1 --label_frac 0.4 --frac_seed 1 --epochs 600 --eval_interval 5 --refit 1
+w24_hESC_f40_sc_s2 --cell_type hESC --seed 44 --split_seed 2 --label_frac 0.4 --frac_seed 2 --epochs 600 --eval_interval 5 --refit 1
+w24_hESC_f40_scnogf_s0 --cell_type hESC --seed 42 --split_seed 0 --label_frac 0.4 --frac_seed 0 --epochs 600 --eval_interval 5 --refit 1 --scfm 0
+w24_hESC_f40_scnogf_s1 --cell_type hESC --seed 43 --split_seed 1 --label_frac 0.4 --frac_seed 1 --epochs 600 --eval_interval 5 --refit 1 --scfm 0
+w24_hESC_f40_scnogf_s2 --cell_type hESC --seed 44 --split_seed 2 --label_frac 0.4 --frac_seed 2 --epochs 600 --eval_interval 5 --refit 1 --scfm 0
+w24_hESC_f40_scperm_s0 --cell_type hESC --seed 42 --split_seed 0 --label_frac 0.4 --frac_seed 0 --epochs 600 --eval_interval 5 --refit 1 --feat cellperm
+w24_hESC_f40_scperm_s1 --cell_type hESC --seed 43 --split_seed 1 --label_frac 0.4 --frac_seed 1 --epochs 600 --eval_interval 5 --refit 1 --feat cellperm
+w24_hESC_f40_scperm_s2 --cell_type hESC --seed 44 --split_seed 2 --label_frac 0.4 --frac_seed 2 --epochs 600 --eval_interval 5 --refit 1 --feat cellperm
+w24_hESC_f40_scrand_s0 --cell_type hESC --seed 42 --split_seed 0 --label_frac 0.4 --frac_seed 0 --epochs 600 --eval_interval 5 --refit 1 --feat rand
+w24_hESC_f40_scrand_s1 --cell_type hESC --seed 43 --split_seed 1 --label_frac 0.4 --frac_seed 1 --epochs 600 --eval_interval 5 --refit 1 --feat rand
+w24_hESC_f40_scrand_s2 --cell_type hESC --seed 44 --split_seed 2 --label_frac 0.4 --frac_seed 2 --epochs 600 --eval_interval 5 --refit 1 --feat rand
+w24_hESC_full_scgfonly_s0 --cell_type hESC --seed 42 --split_seed 0 --epochs 600 --eval_interval 5 --refit 1 --encoder none --use_x 0
+w24_hESC_full_scgfonly_s1 --cell_type hESC --seed 43 --split_seed 1 --epochs 600 --eval_interval 5 --refit 1 --encoder none --use_x 0
+w24_hESC_full_scgfonly_s2 --cell_type hESC --seed 44 --split_seed 2 --epochs 600 --eval_interval 5 --refit 1 --encoder none --use_x 0
+w24_hESC_f20_sc_s0 --cell_type hESC --seed 42 --split_seed 0 --label_frac 0.2 --frac_seed 0 --epochs 600 --eval_interval 5 --refit 1
+w24_hESC_f20_sc_s1 --cell_type hESC --seed 43 --split_seed 1 --label_frac 0.2 --frac_seed 1 --epochs 600 --eval_interval 5 --refit 1
+w24_hESC_f20_sc_s2 --cell_type hESC --seed 44 --split_seed 2 --label_frac 0.2 --frac_seed 2 --epochs 600 --eval_interval 5 --refit 1
+w24_hESC_f20_scnogf_s0 --cell_type hESC --seed 42 --split_seed 0 --label_frac 0.2 --frac_seed 0 --epochs 600 --eval_interval 5 --refit 1 --scfm 0
+w24_hESC_f20_scnogf_s1 --cell_type hESC --seed 43 --split_seed 1 --label_frac 0.2 --frac_seed 1 --epochs 600 --eval_interval 5 --refit 1 --scfm 0
+w24_hESC_f20_scnogf_s2 --cell_type hESC --seed 44 --split_seed 2 --label_frac 0.2 --frac_seed 2 --epochs 600 --eval_interval 5 --refit 1 --scfm 0
+w24_hESC_f20_scperm_s0 --cell_type hESC --seed 42 --split_seed 0 --label_frac 0.2 --frac_seed 0 --epochs 600 --eval_interval 5 --refit 1 --feat cellperm
+w24_hESC_f20_scperm_s1 --cell_type hESC --seed 43 --split_seed 1 --label_frac 0.2 --frac_seed 1 --epochs 600 --eval_interval 5 --refit 1 --feat cellperm
+w24_hESC_f20_scperm_s2 --cell_type hESC --seed 44 --split_seed 2 --label_frac 0.2 --frac_seed 2 --epochs 600 --eval_interval 5 --refit 1 --feat cellperm
+w24_hESC_f20_scrand_s0 --cell_type hESC --seed 42 --split_seed 0 --label_frac 0.2 --frac_seed 0 --epochs 600 --eval_interval 5 --refit 1 --feat rand
+w24_hESC_f20_scrand_s1 --cell_type hESC --seed 43 --split_seed 1 --label_frac 0.2 --frac_seed 1 --epochs 600 --eval_interval 5 --refit 1 --feat rand
+w24_hESC_f20_scrand_s2 --cell_type hESC --seed 44 --split_seed 2 --label_frac 0.2 --frac_seed 2 --epochs 600 --eval_interval 5 --refit 1 --feat rand
+w24_hESC_f60_scgfonly_s0 --cell_type hESC --seed 42 --split_seed 0 --label_frac 0.6 --frac_seed 0 --epochs 600 --eval_interval 5 --refit 1 --encoder none --use_x 0
+w24_hESC_f60_scgfonly_s1 --cell_type hESC --seed 43 --split_seed 1 --label_frac 0.6 --frac_seed 1 --epochs 600 --eval_interval 5 --refit 1 --encoder none --use_x 0
+w24_hESC_f60_scgfonly_s2 --cell_type hESC --seed 44 --split_seed 2 --label_frac 0.6 --frac_seed 2 --epochs 600 --eval_interval 5 --refit 1 --encoder none --use_x 0
+w24_hESC_f40_scgfonly_s0 --cell_type hESC --seed 42 --split_seed 0 --label_frac 0.4 --frac_seed 0 --epochs 600 --eval_interval 5 --refit 1 --encoder none --use_x 0
+w24_hESC_f40_scgfonly_s1 --cell_type hESC --seed 43 --split_seed 1 --label_frac 0.4 --frac_seed 1 --epochs 600 --eval_interval 5 --refit 1 --encoder none --use_x 0
+w24_hESC_f40_scgfonly_s2 --cell_type hESC --seed 44 --split_seed 2 --label_frac 0.4 --frac_seed 2 --epochs 600 --eval_interval 5 --refit 1 --encoder none --use_x 0
+w24_hESC_f10_sc_s0 --cell_type hESC --seed 42 --split_seed 0 --label_frac 0.1 --frac_seed 0 --epochs 600 --eval_interval 5 --refit 1
+w24_hESC_f10_sc_s1 --cell_type hESC --seed 43 --split_seed 1 --label_frac 0.1 --frac_seed 1 --epochs 600 --eval_interval 5 --refit 1
+w24_hESC_f10_sc_s2 --cell_type hESC --seed 44 --split_seed 2 --label_frac 0.1 --frac_seed 2 --epochs 600 --eval_interval 5 --refit 1
+w24_hESC_f10_scnogf_s0 --cell_type hESC --seed 42 --split_seed 0 --label_frac 0.1 --frac_seed 0 --epochs 600 --eval_interval 5 --refit 1 --scfm 0
+w24_hESC_f10_scnogf_s1 --cell_type hESC --seed 43 --split_seed 1 --label_frac 0.1 --frac_seed 1 --epochs 600 --eval_interval 5 --refit 1 --scfm 0
+w24_hESC_f10_scnogf_s2 --cell_type hESC --seed 44 --split_seed 2 --label_frac 0.1 --frac_seed 2 --epochs 600 --eval_interval 5 --refit 1 --scfm 0
+w24_hESC_f10_scperm_s0 --cell_type hESC --seed 42 --split_seed 0 --label_frac 0.1 --frac_seed 0 --epochs 600 --eval_interval 5 --refit 1 --feat cellperm
+w24_hESC_f10_scperm_s1 --cell_type hESC --seed 43 --split_seed 1 --label_frac 0.1 --frac_seed 1 --epochs 600 --eval_interval 5 --refit 1 --feat cellperm
+w24_hESC_f10_scperm_s2 --cell_type hESC --seed 44 --split_seed 2 --label_frac 0.1 --frac_seed 2 --epochs 600 --eval_interval 5 --refit 1 --feat cellperm
+w24_hESC_f10_scrand_s0 --cell_type hESC --seed 42 --split_seed 0 --label_frac 0.1 --frac_seed 0 --epochs 600 --eval_interval 5 --refit 1 --feat rand
+w24_hESC_f10_scrand_s1 --cell_type hESC --seed 43 --split_seed 1 --label_frac 0.1 --frac_seed 1 --epochs 600 --eval_interval 5 --refit 1 --feat rand
+w24_hESC_f10_scrand_s2 --cell_type hESC --seed 44 --split_seed 2 --label_frac 0.1 --frac_seed 2 --epochs 600 --eval_interval 5 --refit 1 --feat rand
+w24_hESC_f20_scgfonly_s0 --cell_type hESC --seed 42 --split_seed 0 --label_frac 0.2 --frac_seed 0 --epochs 600 --eval_interval 5 --refit 1 --encoder none --use_x 0
+w24_hESC_f20_scgfonly_s1 --cell_type hESC --seed 43 --split_seed 1 --label_frac 0.2 --frac_seed 1 --epochs 600 --eval_interval 5 --refit 1 --encoder none --use_x 0
+w24_hESC_f20_scgfonly_s2 --cell_type hESC --seed 44 --split_seed 2 --label_frac 0.2 --frac_seed 2 --epochs 600 --eval_interval 5 --refit 1 --encoder none --use_x 0
+w24_hESC_f10_scgfonly_s0 --cell_type hESC --seed 42 --split_seed 0 --label_frac 0.1 --frac_seed 0 --epochs 600 --eval_interval 5 --refit 1 --encoder none --use_x 0
+w24_hESC_f10_scgfonly_s1 --cell_type hESC --seed 43 --split_seed 1 --label_frac 0.1 --frac_seed 1 --epochs 600 --eval_interval 5 --refit 1 --encoder none --use_x 0
+w24_hESC_f10_scgfonly_s2 --cell_type hESC --seed 44 --split_seed 2 --label_frac 0.1 --frac_seed 2 --epochs 600 --eval_interval 5 --refit 1 --encoder none --use_x 0

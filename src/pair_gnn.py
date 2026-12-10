@@ -153,6 +153,34 @@ def heldout_split(L, a, n):
     return L[~m].reset_index(drop=True), L[m].reset_index(drop=True)
 
 
+def subsample(tr, te, label_frac, frac_seed):
+    """W24: keep random training rows per (TF, label) stratum so the training set is label_frac of all labelled pairs
+    (train + test). Same frac_seed -> smaller fractions are nested in larger ones; a TF with a positive keeps at least one."""
+    if label_frac <= 0:
+        return tr
+    keep = label_frac * (len(tr) + len(te)) / len(tr)
+    assert keep <= 1 + 1e-9, f'label_frac {label_frac} exceeds the training share {len(tr) / (len(tr) + len(te)):.3f}'
+    g = tr.TF.astype(str).values + '_' + tr.Label.astype(str).values
+    rank = pd.Series(np.random.RandomState(1000 + frac_seed).rand(len(tr))).groupby(g).rank(method='first').values
+    cnt = pd.Series(g).map(pd.Series(g).value_counts()).values
+    return tr[rank <= np.ceil(keep * cnt)].reset_index(drop=True)
+
+
+def pair_feats(kinds, x, path):
+    """W24 label-free pair inputs (n, n, k): pearson / spearman of the TF and gene expression across cells; motif = z(motif_max), z(log1p hits), missing flag"""
+    from scipy.stats import rankdata
+    z = lambda M: (M - np.nanmean(M)) / (np.nanstd(M) + 1e-9)
+    out = []
+    for k in kinds.split(','):
+        if k == 'pearson': out.append(z(np.nan_to_num(np.corrcoef(x))))
+        elif k == 'spearman': out.append(z(np.nan_to_num(np.corrcoef(rankdata(x, axis=1)))))
+        elif k == 'motif':
+            Mx, Mh = np.load(path + 'motif/motif_max.npy'), np.load(path + 'motif/motif_hits.npy')
+            out += [np.nan_to_num(z(Mx)), np.nan_to_num(z(np.log1p(Mh))), np.isnan(Mx).astype(np.float32)]
+        else: raise ValueError(k)
+    return np.stack(out, -1).astype(np.float32)
+
+
 def parse():
     p = argparse.ArgumentParser()
     p.add_argument('--name', required=True)
@@ -166,7 +194,7 @@ def parse():
     p.add_argument('--own_edge_diag', type=int, default=0, help='1: after the refit, score a random 10%% of training-positive edges (+ as many training negatives) with and without those edges in the graph; stored in the json')
     p.add_argument('--scfm', type=int, default=1, help='0 off, 1 Geneformer, 2 Geneformer vectors shuffled across genes (control)')
     p.add_argument('--scalar', default='none', help='none | panda | panda_old | contrast | contrast_raw')
-    p.add_argument('--encoder', default='gcn', choices=['gcn', 'sage', 'gat', 'gin', 'dir', 'npanda', 'lightgcn'])
+    p.add_argument('--encoder', default='gcn', choices=['gcn', 'sage', 'gat', 'gin', 'dir', 'npanda', 'lightgcn', 'none'], help='none (W24) = no message passing: node vector = expression profile (--use_x) and/or Geneformer')
     p.add_argument('--lgc_layers', type=int, default=2, help='lightgcn: propagation steps K (output = mean of E_0..E_K)')
     p.add_argument('--emb_dim', type=int, default=64, help='lightgcn: width of the free node embedding')
     p.add_argument('--emb_std', type=float, default=0.1, help='lightgcn: std of the normal init of the free embedding')
@@ -174,7 +202,7 @@ def parse():
     p.add_argument('--emb_feat', default='none', choices=['none', 'expr', 'gf', 'stats'], help='lightgcn: add a linear projection of node features to E_0 (gf needs --scfm 1; stats = the 14 --feat stats columns)')
     p.add_argument('--emb_free', type=int, default=1, help='lightgcn: 0 = no free embedding (features only; ablation)')
     p.add_argument('--tf_drop', type=float, default=0.0, help='per batch, hide ALL training edges of this fraction of TFs (teaches the model to cope with TFs that have no known targets)')
-    p.add_argument('--mp_graph', default='grn', choices=['grn', 'panda', 'union'], help='message-passing graph: training-positive GRN (default) | PANDA top-K | both')
+    p.add_argument('--mp_graph', default='grn', choices=['grn', 'panda', 'union', 'coexp', 'grn_coexp'], help='message-passing graph: training-positive GRN (default) | PANDA top-K | both | label-free co-expression kNN (W24) | GRN + co-expression')
     p.add_argument('--panda_k', type=int, default=100, help='top-K genes per TF in the PANDA graph')
     p.add_argument('--panda_safe', type=int, default=1, help='1: training batches use the fold-k PANDA graph (prior without the batch rows); 0: full PANDA graph (leaks the label)')
     p.add_argument('--relations', default='RCP', help='npanda encoder relations: R known targets, C co-expression kNN, P STRING PPI')
@@ -222,6 +250,10 @@ def parse():
     p.add_argument('--refit', type=int, default=0, help='after choosing the epoch on validation, retrain on ALL training rows for that many epochs and score test once')
     p.add_argument('--protocol', default='random', choices=['random', 'gene', 'tf'], help='random = benchmark split; gene = hold out 20%% of target genes; tf = hold out ~7 of 34 TFs (5 folds)')
     p.add_argument('--fold', type=int, default=0)
+    p.add_argument('--label_frac', type=float, default=0.0, help='W24: >0 keeps random training rows per (TF, label) so training = this fraction of all labelled pairs (scRegNet split = ~0.74); 0 = all of Train_set')
+    p.add_argument('--frac_seed', type=int, default=0, help='W24: seed of the --label_frac subsample (nested across fractions)')
+    p.add_argument('--pair_feat', default='none', help='W24: comma list of label-free pair inputs to the decoder: pearson, spearman, motif')
+    p.add_argument('--use_x', type=int, default=1, help='W24: 0 drops the expression node features (with --encoder none: Geneformer-only node vectors)')
     p.add_argument('--data_folder', default='data')
     p.add_argument('--scfm_folder', default='scFM')
     p.add_argument('--out', default='analysis/out/pair')
@@ -250,11 +282,13 @@ def prepare(a, dev):
     expr_df = pd.read_csv(path + 'BL--ExpressionData.csv', index_col=0)
     x = StandardScaler().fit_transform(expr_df.values.T).T.astype(np.float32)  # same as src.utils.load_data
     n = x.shape[0]
+    x0 = x
     xs = feat_variant('stats', x, expr_df.values.astype(np.float64)) if a.emb_feat == 'stats' else None
     if a.feat != 'full':
         x = feat_variant(a.feat, x, expr_df.values.astype(np.float64))
     if a.protocol != 'random':
         tr, te = heldout_split(pd.concat([tr, te], ignore_index=True), a, n)
+    tr = subsample(tr, te, a.label_frac, a.frac_seed)
     f = None
     if a.scfm:
         from src.train import Trainer
@@ -280,7 +314,7 @@ def prepare(a, dev):
     orient = P[pos_rows][first]  # (TF, target) orientation of each undirected edge
     uid = -np.ones(len(tr), dtype=np.int64)
     uid[pos_rows] = inv
-    return dict(tr=tr, te=te, x=x, xs=xs, f=f, n=n, tri=tri, vai=vai, U=(uniq // n, uniq % n), orient=orient, uid=uid, path=path)
+    return dict(tr=tr, te=te, x=x, xs=xs, f=f, n=n, tri=tri, vai=vai, U=(uniq // n, uniq % n), orient=orient, uid=uid, path=path, x0=x0)
 
 
 class PairGNN(nn.Module):
@@ -296,7 +330,10 @@ class PairGNN(nn.Module):
             s.proj = nn.Linear(ctx.d_feat, a.emb_dim) if a.emb_feat != 'none' else None
             s.dot_b = nn.Parameter(torch.zeros(1))
             s.featmat = None  # set by fit
-        for h in ([] if s.lgc else a.gnn_dims):
+        if a.encoder == 'none' or not a.use_x:
+            assert not s.lgc and (a.encoder == 'none' or a.use_x), 'use_x 0 needs --encoder none'
+            prev = d_in if a.use_x else 0
+        for h in ([] if s.lgc or a.encoder == 'none' else a.gnn_dims):
             s.convs.append(make_conv('wsage' if a.encoder == 'sage' and a.idf_beta > 0 else a.encoder, prev, h, a.relations))
             prev = h
         fused = a.emb_dim if s.lgc else prev + (d_sf if a.scfm else 0)
@@ -350,6 +387,8 @@ class PairGNN(nn.Module):
             h = c(h, ei, ew) if ew is not None else c(h, ei)
             if i < len(s.convs) - 1:
                 h = F.dropout(F.relu(h), s.a.dropout, s.training)
+        if not s.a.use_x:
+            h = h[:, :0]
         if s.a.scfm:
             h = torch.cat([f, h], 1)  # same order as scTransNet_GCN
         u = F.leaky_relu(s.mlp(h))
@@ -414,6 +453,10 @@ def fit(a, D, dev, epochs, select):
         kinds = a.scalar.split(',')  # several kinds -> (n, n, k)
         got = [scalars.get(SimpleNamespace(**{**vars(a), 'scalar': k}), D) for k in kinds]
         S_ev, S_tr = [T(got[0][j] if len(kinds) == 1 else np.stack([g[j] for g in got], -1), torch.float32) for j in (0, 1)]
+    if a.pair_feat != 'none':
+        PFm = T(pair_feats(a.pair_feat, D['x0'], D['path']), torch.float32)
+        S_ev = PFm if S_ev is None else torch.cat([S_ev if S_ev.dim() == 3 else S_ev[..., None], PFm], -1)
+        S_tr = PFm if S_tr is None else torch.cat([S_tr if S_tr.dim() == 3 else S_tr[..., None], PFm], -1)
     w_u = None
     if a.graph_w != 'none':
         import scalars
@@ -438,14 +481,14 @@ def fit(a, D, dev, epochs, select):
         aux_tf = T(np.unique(tr.TF.values), torch.long)
 
     PG = None
-    if a.mp_graph != 'grn':
+    if a.mp_graph in ('panda', 'union'):
         assert a.encoder in ('gcn', 'sage', 'gat', 'gin') and a.protocol == 'random'
         import scalars
         a_ = SimpleNamespace(**{**vars(a), 'scalar': 'panda'})
         tfs = np.unique(np.concatenate([tr.TF.values, D['te'].TF.values]))
         PG = dict(ev=T(panda_graph(scalars.get(a_, D)[0], tfs, a.panda_k, n), torch.long),
                   fold=[T(panda_graph(M, tfs, a.panda_k, n), torch.long) for M in scalars.get_folds(a_, D)])
-    G_C = T(coexp_graph(D['x'], a.coexp == 'meta'), torch.long) if a.encoder == 'npanda' and 'C' in a.relations else None
+    G_C = T(coexp_graph(D['x'], a.coexp == 'meta'), torch.long) if (a.encoder == 'npanda' and 'C' in a.relations) or a.mp_graph in ('coexp', 'grn_coexp') else None
     G_P = T(ppi_graph(D['path'], n), torch.long) if a.encoder == 'npanda' and 'P' in a.relations else None
 
     ctx = SimpleNamespace(A=None, pe=None, deg=None)
@@ -499,6 +542,10 @@ def fit(a, D, dev, epochs, select):
         if a.idf_beta > 0:
             w_e = gdeg[OG].clamp(min=1) ** -a.idf_beta
             ew = torch.cat([w_e[keep], w_e[keep]])
+        if a.mp_graph == 'coexp':
+            return G_C, None
+        if a.mp_graph == 'grn_coexp':
+            return torch.cat([ei, G_C], 1), None
         if PG is not None:
             pg = PG['ev'] if fold is None else PG['fold'][fold]
             return (pg if a.mp_graph == 'panda' else torch.cat([ei, pg], 1)), ew
