@@ -5,19 +5,7 @@ Branch: `winter-work` (cut from `complete-grn-inference`). The earlier log is in
 
 New sections go at the bottom.
 
-**Status (live):** 2026-12-10 21:25: steps 0-1 done; step 2 + 3 runs going (ada 4 GPUs: 225 scRegNet runs; laptop: 360 runs of our models, then 75 scRegNet hESC runs). Check counts with `analysis/w24_count.sh`.
-
-**To resume (if the session is lost):**
-1. `analysis/w24_count.sh`: finished runs per machine. The laptop queue is
-   `analysis/queue.sh analysis/jobs/w24_lap.txt`; ada jobs are `w24_ada1-4` (`ssh ada squeue -u $USER`).
-   Re-running either skips finished runs (a run is finished when its json exists).
-2. When ada is done: `analysis/w24_ada_pull.sh` (copies back only json + per-TF csv; VPN is slow).
-3. `python3.12 analysis/w24_pertf.py && python3.12 analysis/w24_report.py` ->
-   `analysis/out/w24_report.txt`.
-4. Write the result summary below, append numbers to `results.txt`, a line to `work.md`, commit
-   and push `winter-work`.
-5. Stop there: candidate 4 (pseudo-labels/teacher) and any second round wait for the user.
-Full procedure: `work.md` 2026-12-10 W24 entry.
+**Status (live):** 2026-12-10 21:25: steps 0-1 done; step 2 + 3 runs going (ada 4 GPUs: 225 scRegNet runs; laptop: 360 runs of our models, then 75 scRegNet hESC runs).
 
 ---
 
