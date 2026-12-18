@@ -198,3 +198,4 @@ edges per TF, fractions full (0.743), 0.6, 0.4, 0.2, 0.1, seeds 0-2, 4 cells; hy
   "within 0.03 of popularity at every cell/fraction" is wrong for hESC at 0.4 (19 of 20 points); the direction of the hESC comparison in section 2
   finding 3; `mlpnox` has no degree input; `scnogf` on mHSC-E is an early-stopping effect; significance of the 40%/20% label-efficiency claim
   (mHSC-E at 0.4 and mESC at 0.2 are ties); EASE and caveat wording. The five affected sentences on the "scRegNet ignores expression", "Our model vs scRegNet" and "Expression in our models" slides of the Google deck were corrected the same way.
+- 2026-12-19: slides for 12th - 19th December appended to the Research Presentation deck (prefix w1219_, 10 slides: title, this week's work, models, two tables, three result slides, limits, ThankYou).
