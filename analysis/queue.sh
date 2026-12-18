@@ -3,7 +3,7 @@
 # Safety: at most CAP (default 4) training jobs run at once ACROSS ALL queue.sh invocations (shared lock
 # slots), and a job only starts when >3.5 GB RAM is free. One job peaks at ~1.3 GB; the machine has 15 GB.
 cd "$(dirname "$0")/.."
-export CAP=${CAP:-4} PYTHONWARNINGS=ignore
+export CAP=${CAP:-4} PYTHONWARNINGS=ignore MOD=${MOD:-src.pair_gnn}   # MOD: python module run per line (W25: src.w25_models)
 mkdir -p analysis/out/pair analysis/out/slots
 grep -v '^\s*$' "$1" | xargs -P 16 -L 1 bash -c '
   name=$0
@@ -21,7 +21,7 @@ grep -v '^\s*$' "$1" | xargs -P 16 -L 1 bash -c '
   done
   [ -f analysis/out/pair/$name.json ] && exit 0   # finished while this job waited for a slot
   echo "[$(date +%T)] START $name" >> analysis/out/pair_runs.status
-  nice -n 5 python3.12 -m src.pair_gnn --name $name "$@" > analysis/out/pair/$name.out 2>&1
+  nice -n 5 python3.12 -m $MOD --name $name "$@" > analysis/out/pair/$name.out 2>&1
   tail -1 analysis/out/pair/$name.out >> analysis/out/pair_runs.log
   echo "[$(date +%T)] DONE  $name" >> analysis/out/pair_runs.status'
 echo "[$(date +%T)] QUEUE_DONE $1" >> analysis/out/pair_runs.status

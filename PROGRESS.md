@@ -5,7 +5,7 @@ Branch: `winter-work` (cut from `complete-grn-inference`). The earlier log is in
 
 New sections go at the bottom.
 
-**Status (live):** 2026-12-11 01:00: steps 0-3 done, all 660 runs finished (no crashes). Waiting for the user's review before candidate 4 or a second round.
+**Status (live):** 2026-12-18 23:30: W24 (section 1) and W25 (section 2) done: all 240 W25 jobs finished, no crashes. Correctness check by a subagent is next; no further experiments until the user reviews.
 
 ---
 
@@ -90,8 +90,9 @@ beats scRegNet at 20-40%.
   | `mlppf` | 0.1 | **0.628** | **0.711** | **0.741** | **0.689** |
 
   Findings:
-  1. **scRegNet does no better than gene popularity at any fraction.** Its within-TF AUROC stays
-     within 0.03 of the popularity baseline in every cell, from 0.743 down to 0.1 (e.g. at 0.2:
+  1. **scRegNet does no better than gene popularity at any fraction.** Its within-TF AUROC is
+     within 0.03 of the popularity baseline at 19 of 20 cell/fraction points, from 0.743 down to 0.1; the
+     exception is hESC at 0.4 (0.638 vs 0.685, 0.047 below popularity) (e.g. at 0.2:
      0.621/0.717/0.739/0.640 vs 0.648/0.713/0.723/0.648). Its AUROC tracks logistic regression on
      TF rate + popularity (0.877/0.902/0.925/0.919 vs 0.872/0.897/0.922/0.915 at 0.743).
   2. **scRegNet puts almost no weight on expression.** Shuffling expression across cells
@@ -121,3 +122,72 @@ beats scRegNet at 20-40%.
      arm for `hero*`).
   6. Seed variance of scRegNet is large on hESC (full: within-TF 0.627-0.725 across seeds, best
      epoch 100-535), which is why `sc` is higher at 0.6 than at 0.743 there.
+
+****** 13th dec ******
+
+## 2. Simpler models at reduced label fractions (W25, started 2026-12-18)
+
+**Goal.** Check how much of the W24 lead over scRegNet needs a neural network, and try new model types
+(autoencoder/VAE embeddings of expression). Same protocol as section 1: fixed Test_set, random
+edges per TF, fractions full (0.743), 0.6, 0.4, 0.2, 0.1, seeds 0-2, 4 cells; hyperparameters chosen on the
+10% validation slice by within-TF AUROC, then refit on the subset.
+
+**Models (`src/w25_models.py`, one job per cell/fraction/seed/family).**
+- `stat` (W12 models): `dcsbm` learned gene blocks, `hpf` Poisson factorisation, `lsm` latent space, `maineff` TF + gene terms only.
+- `feat`: `lr_base` logistic regression on TF rate + gene popularity/rate (control); `lr_pf` adds Pearson, Spearman, motif;
+  `gbt_nox` gradient-boosted trees on base + motif (no expression); `gbt_pf` base + Pearson, Spearman, motif; `gbt_pfgf` adds Geneformer cosine + gene PCA-8.
+- `ease`: closed-form linear autoencoder on the TF x gene positive matrix, gene-based (`ease_gene`) and TF-based (`ease_tf`).
+- `ae`: gene embedding (16-d) from expression with an autoencoder (`aehead`), a VAE (`vaehead`), PCA (`pcahead`) or random vectors
+  (`randhead`), plus a 64-unit MLP head on [base label features, z_t*z_g, |z_t-z_g|, z_g, z_t]; `basehead` = same head without embedding.
+
+### Log
+- 2026-12-18 ~22:00: **Runs launched** (`analysis/w25_jobs.py`): laptop `w25_lap.txt` (hHEP, hESC; 120 jobs), ada
+  `w25_ada1.txt` (mESC) and `w25_ada2.txt` (mHSC-E), 60 jobs each. Smoke test on hESC at 0.2, seed 0 (within-TF): lr_base 0.681,
+  lr_pf 0.708, gbt_pfgf 0.702, hpf 0.698, basehead 0.685, aehead 0.659, ease_gene 0.592 (W24 3-seed means at 0.2: sc 0.621, herogfpf 0.669, mlppf 0.673).
+  First hHEP full runs match the W12 learned DC-SBM (0.801).
+- 2026-12-18 ~23:20: **W25 done** (240 jobs: laptop 120, ada 120, no crashes). Full tables:
+  `analysis/out/w25_report.txt`, summary in `results.txt`. Within-TF AUROC, mean of 3 seeds; W24 arms for reference:
+
+  | Model | frac | hESC | hHEP | mESC | mHSC-E |
+  |---|---|---|---|---|---|
+  | scRegNet (`sc`) | 0.743 | 0.684 | 0.787 | 0.766 | 0.721 |
+  | SAGE + Geneformer + pair (`herogfpf`) | 0.743 | 0.760 | 0.782 | 0.832 | 0.783 |
+  | logistic regression, base + Pearson/Spearman/motif (`lr_pf`) | 0.743 | 0.730 | 0.794 | 0.767 | 0.727 |
+  | learned DC-SBM (`dcsbm`) | 0.743 | 0.729 | 0.801 | 0.833 | 0.746 |
+  | GBT with Geneformer (`gbt_pfgf`) | 0.743 | 0.722 | 0.792 | 0.781 | 0.787 |
+  | `sc` | 0.2 | 0.621 | 0.717 | 0.739 | 0.640 |
+  | `herogfpf` | 0.2 | 0.669 | 0.734 | 0.773 | 0.706 |
+  | `lr_pf` | 0.2 | 0.689 | 0.744 | 0.727 | 0.682 |
+  | `dcsbm` | 0.2 | 0.672 | 0.735 | 0.758 | 0.671 |
+  | `gbt_pfgf` | 0.2 | 0.678 | 0.727 | 0.738 | 0.742 |
+  | `sc` | 0.1 | 0.583 | 0.654 | 0.700 | 0.634 |
+  | `herogfpf` | 0.1 | 0.621 | 0.704 | 0.735 | 0.690 |
+  | `lr_pf` | 0.1 | 0.657 | 0.697 | 0.710 | 0.661 |
+  | `maineff` (TF + gene terms only) | 0.1 | 0.625 | 0.698 | 0.719 | 0.659 |
+  | `gbt_pfgf` | 0.1 | 0.633 | 0.697 | 0.718 | 0.697 |
+
+  Findings:
+  1. **Simple models beat scRegNet at the same fraction.** Paired Wilcoxon over TFs, within-TF difference to `sc`:
+     hESC `lr_pf` +0.028 to +0.080 (p < 0.005 at 4 of 5 fractions, p = 0.11 at 0.6); mESC `dcsbm` +0.067 to +0.017 (p <= 1.4e-9 down to
+     0.4, p = 0.045 at 0.2 and 0.1); mHSC-E `gbt_pfgf` +0.063 to +0.103 (p < 1e-4 at every fraction); hHEP `lr_pf` ties down to 0.4
+     (+0.002 to +0.007, p >= 0.39) and wins at 0.2 (+0.026, p = 0.009) and 0.1 (+0.043, p = 9e-5). No single simple model wins everywhere:
+     the block models (`dcsbm`, `lsm`) carry mESC, Geneformer carries mHSC-E, logistic regression carries hESC and hHEP.
+  2. **A model with only a TF term and a gene term already beats scRegNet at low labels.** `maineff` (K = 1 block model) vs `sc`: hESC
+     +0.035 to +0.063 (p < 0.005 except 0.6), hHEP +0.028 at 0.2 and +0.044 at 0.1, mESC +0.019 at 0.1 (p = 0.002), mHSC-E +0.044 at 0.2 (p < 0.001).
+  3. **Our SAGE model's lead over simple models is small and cell-dependent.** `herogfpf` vs the best simple model: hESC ahead of `lr_pf` by 0.030 at
+     0.743 (p = 0.009), tied at 0.6 and 0.4 (-0.017, -0.003; p >= 0.06), and `lr_pf` is ahead at 0.2 and 0.1 (+0.020, +0.036; p >= 0.16); mESC tied with `dcsbm`/`lsm` down to 0.4
+     (|diff| <= 0.009, p >= 0.17) and ahead by 0.015-0.019 at 0.2 and 0.1 (p < 0.01); hHEP tied everywhere (`lr_pf` +0.012 to -0.007, p >= 0.1);
+     mHSC-E tied with `gbt_pfgf` (+0.004, +0.002, +0.027, +0.036 (p = 0.011), +0.006).
+  4. **Pearson/Spearman correlations add almost nothing; Geneformer helps.** `gbt_pf - gbt_nox` is between -0.014 and +0.020 with mixed sign in
+     every cell; `gbt_pfgf - gbt_pf` is positive at 17 of 20 points (+0.004 to +0.053, hHEP full -0.009 and 0.6 -0.003, hESC 0.6 -0.001).
+  5. **Autoencoder and VAE embeddings of expression help only a little, and PCA does as well.** `aehead - randhead` is +0.015 to +0.029 on mESC and
+     +0.015 to +0.039 on mHSC-E at every fraction, but `pcahead - randhead` is +0.015 to +0.032 on mESC and +0.015 to +0.024 on mHSC-E; hESC
+     and hHEP gain mainly at 0.1 (+0.034, +0.031). Against the head without an embedding (`basehead`), `aehead` is +0.005 to +0.027 on mESC and mHSC-E,
+     -0.030 at 0.4 and -0.031 at 0.2 on hESC, and +0.059 at 0.1 on hESC. In every cell the best embedding model stays below the best simple
+     model (`lr_pf`, `dcsbm`, `gbt_pfgf`) at every fraction.
+  6. **EASE works only with many labels.** `ease_gene` on mESC at 0.743 scores 0.805 (+0.039 vs `sc`, p = 0.0007) and falls below `sc` as labels
+     drop (-0.043 at 0.2, -0.071 at 0.1 on mESC; -0.070 at 0.1 on hESC); it is below `herogfpf` in every cell and fraction.
+  Caveats: hyperparameters of the W25 models were chosen on validation within-TF AUROC with small grids, while the W24 scRegNet runs used the
+  fixed published recipe and chose the epoch on pooled validation AUROC; three seeds; many arms were compared, so single p-values are not corrected
+  for multiple tests; the simple models' label features use gene in-degree and labelled-pair counts from the training subset only
+  (out-of-fold for training rows, all training rows for validation and test rows).

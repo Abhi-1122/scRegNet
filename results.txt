@@ -937,3 +937,1231 @@ herogfpf      +0.063 (4.1e-05)  +0.060 (4.7e-05)  +0.036 (0.00011)  +0.067 (5.1e
 herogfpfcx    +0.055 (2.4e-05)  +0.044 (1.2e-05)  +0.031 (0.00024)  +0.051 (8.7e-05)  +0.049 (8.7e-05)
 mlppf           +0.028 (0.012)   +0.025 (0.0041)   +0.027 (0.0017)  +0.054 (5.3e-05)    +0.055 (6e-05)
 mlpnox           +0.034 (0.21)     +0.037 (0.22)     +0.035 (0.14)  +0.057 (1.1e-06)   +0.037 (0.0025)
+
+2026-12-18 W25 per-run results (simple models, fit on the subset, fixed Test_set): name AUROC AUPRC within-TF
+ w25_hHEP_f60_aehead_s0 0.8985 0.8295 0.7805
+ w25_hHEP_f60_vaehead_s0 0.8997 0.8320 0.7778
+ w25_hHEP_f60_pcahead_s0 0.8988 0.8269 0.7601
+ w25_hHEP_f60_randhead_s0 0.8814 0.7977 0.7838
+ w25_hHEP_f60_basehead_s0 0.8980 0.8280 0.7812
+ w25_hHEP_f60_aehead_s1 0.8960 0.8319 0.7516
+ w25_hHEP_f60_vaehead_s1 0.8970 0.8337 0.7668
+ w25_hHEP_f60_pcahead_s1 0.8979 0.8303 0.7659
+ w25_hHEP_f60_randhead_s1 0.8919 0.8230 0.7729
+ w25_hHEP_f60_basehead_s1 0.8970 0.8299 0.7751
+ w25_hHEP_f60_aehead_s2 0.8942 0.8275 0.7781
+ w25_hHEP_f60_vaehead_s2 0.8975 0.8328 0.7737
+ w25_hHEP_f60_pcahead_s2 0.8971 0.8301 0.7799
+ w25_hHEP_f60_randhead_s2 0.8940 0.8273 0.7722
+ w25_hHEP_f60_basehead_s2 0.8967 0.8303 0.7740
+ w25_hHEP_f60_ease_gene_s0 0.8727 0.7775 0.7609
+ w25_hHEP_f60_ease_tf_s0 0.8885 0.8051 0.7605
+ w25_hHEP_f60_ease_gene_s1 0.8647 0.7689 0.7548
+ w25_hHEP_f60_ease_tf_s1 0.8825 0.7994 0.7543
+ w25_hHEP_f60_ease_gene_s2 0.8684 0.7731 0.7581
+ w25_hHEP_f60_ease_tf_s2 0.8853 0.8038 0.7713
+ w25_hHEP_f60_lr_base_s1 0.8918 0.8259 0.7771
+ w25_hHEP_f60_lr_pf_s1 0.8961 0.8291 0.7871
+ w25_hHEP_f60_gbt_nox_s1 0.9009 0.8328 0.7963
+ w25_hHEP_f60_gbt_pf_s1 0.9018 0.8351 0.7931
+ w25_hHEP_f60_gbt_pfgf_s1 0.9011 0.8367 0.7679
+ w25_hHEP_f60_lr_base_s2 0.8918 0.8266 0.7748
+ w25_hHEP_f60_lr_pf_s2 0.8957 0.8301 0.7830
+ w25_hHEP_f60_gbt_nox_s2 0.9008 0.8356 0.7751
+ w25_hHEP_f60_gbt_pf_s2 0.9015 0.8359 0.7898
+ w25_hHEP_f60_gbt_pfgf_s2 0.9012 0.8358 0.7654
+ w25_hHEP_full_lr_base_s0 0.8970 0.8338 0.7851
+ w25_hHEP_full_lr_pf_s0 0.9010 0.8372 0.7938
+ w25_hHEP_full_gbt_nox_s0 0.9045 0.8404 0.7938
+ w25_hHEP_full_gbt_pf_s0 0.9058 0.8421 0.8033
+ w25_hHEP_full_gbt_pfgf_s0 0.9061 0.8437 0.7953
+ w25_hHEP_full_lr_base_s1 0.8971 0.8337 0.7852
+ w25_hHEP_full_lr_pf_s1 0.9012 0.8371 0.7943
+ w25_hHEP_full_gbt_nox_s1 0.9055 0.8409 0.8004
+ w25_hHEP_full_gbt_pf_s1 0.9062 0.8424 0.8025
+ w25_hHEP_full_gbt_pfgf_s1 0.9056 0.8440 0.7884
+ w25_hHEP_full_dcsbm_s0 0.8948 0.8365 0.8006
+ w25_hHEP_full_hpf_s0 0.8995 0.8362 0.7848
+ w25_hHEP_full_lsm_s0 0.9030 0.8461 0.7991
+ w25_hHEP_full_maineff_s0 0.8958 0.8356 0.7870
+ w25_hHEP_full_dcsbm_s2 0.8948 0.8366 0.8005
+ w25_hHEP_full_hpf_s2 0.8979 0.8335 0.7792
+ w25_hHEP_full_lsm_s2 0.9027 0.8457 0.8003
+ w25_hHEP_full_maineff_s2 0.8241 0.6902 0.7885
+ w25_mHSC-E_full_lr_base_s0 0.9180 0.9373 0.7198
+ w25_mHSC-E_full_lr_pf_s0 0.9188 0.9378 0.7268
+ w25_mHSC-E_full_gbt_nox_s0 0.9234 0.9408 0.7500
+ w25_mHSC-E_full_gbt_pf_s0 0.9236 0.9414 0.7480
+ w25_mHSC-E_full_gbt_pfgf_s0 0.9264 0.9449 0.7860
+ w25_mHSC-E_full_lr_base_s1 0.9180 0.9374 0.7207
+ w25_mHSC-E_full_lr_pf_s1 0.9188 0.9378 0.7271
+ w25_mHSC-E_full_gbt_nox_s1 0.9238 0.9412 0.7637
+ w25_mHSC-E_full_gbt_pf_s1 0.9236 0.9412 0.7607
+ w25_mHSC-E_full_gbt_pfgf_s1 0.9270 0.9457 0.7960
+ w25_mHSC-E_full_lr_base_s2 0.9180 0.9374 0.7206
+ w25_mHSC-E_full_lr_pf_s2 0.9187 0.9378 0.7271
+ w25_mHSC-E_full_gbt_nox_s2 0.9222 0.9404 0.7781
+ w25_mHSC-E_full_gbt_pf_s2 0.9227 0.9408 0.7576
+ w25_mHSC-E_full_gbt_pfgf_s2 0.9261 0.9448 0.7801
+ w25_hHEP_f40_dcsbm_s0 0.8756 0.7881 0.7293
+ w25_hHEP_f40_hpf_s0 0.8865 0.8154 0.7698
+ w25_hHEP_f40_lsm_s0 0.8474 0.7394 0.7608
+ w25_hHEP_f40_maineff_s0 0.8817 0.8100 0.7712
+ w25_mHSC-E_full_ease_gene_s0 0.8997 0.9176 0.7297
+ w25_mHSC-E_full_ease_tf_s0 0.9085 0.9250 0.7294
+ w25_mHSC-E_full_ease_gene_s1 0.8997 0.9176 0.7297
+ w25_mHSC-E_full_ease_tf_s1 0.9085 0.9250 0.7294
+ w25_mHSC-E_full_ease_gene_s2 0.9088 0.9267 0.7193
+ w25_mHSC-E_full_ease_tf_s2 0.9106 0.9284 0.7192
+ w25_hESC_f20_ease_gene_s0 0.7215 0.3680 0.5923
+ w25_hESC_f20_ease_tf_s0 0.7235 0.3737 0.5922
+ w25_hESC_f20_lr_base_s0 0.8599 0.5609 0.6813
+ w25_hESC_f20_lr_pf_s0 0.8567 0.5672 0.7078
+ w25_hESC_f20_gbt_nox_s0 0.8716 0.5817 0.6783
+ w25_hESC_f20_gbt_pf_s0 0.8709 0.5771 0.6858
+ w25_hESC_f20_gbt_pfgf_s0 0.8745 0.6014 0.7021
+ w25_hESC_f20_lr_base_s1 0.8503 0.5484 0.6405
+ w25_hESC_f20_lr_pf_s1 0.8469 0.5580 0.6721
+ w25_hESC_f20_gbt_nox_s1 0.8639 0.5661 0.6550
+ w25_hESC_f20_gbt_pf_s1 0.8626 0.5620 0.6430
+ w25_hESC_f20_gbt_pfgf_s1 0.8670 0.5780 0.6674
+ w25_hESC_f20_lr_base_s2 0.8524 0.5580 0.6624
+ w25_hESC_f20_lr_pf_s2 0.8509 0.5648 0.6881
+ w25_hESC_f20_gbt_nox_s2 0.8642 0.5727 0.6568
+ w25_hESC_f20_gbt_pf_s2 0.8562 0.5536 0.6374
+ w25_hESC_f20_gbt_pfgf_s2 0.8687 0.5815 0.6646
+ w25_hESC_f20_dcsbm_s0 0.8487 0.5264 0.6846
+ w25_hESC_f20_hpf_s0 0.8697 0.5603 0.6984
+ w25_hESC_f20_lsm_s0 0.8492 0.5240 0.6420
+ w25_hESC_f20_maineff_s0 0.8480 0.5263 0.6800
+ w25_hESC_f20_dcsbm_s1 0.8485 0.5279 0.6483
+ w25_hESC_f20_hpf_s1 0.8629 0.5640 0.6508
+ w25_hESC_f20_lsm_s1 0.8515 0.5339 0.6446
+ w25_hESC_f20_maineff_s1 0.8502 0.5318 0.6480
+ w25_hESC_f40_aehead_s0 0.8749 0.5976 0.7173
+ w25_hESC_f40_vaehead_s0 0.8663 0.5943 0.7002
+ w25_hESC_f40_pcahead_s0 0.8724 0.6023 0.6962
+ w25_hESC_f40_randhead_s0 0.8635 0.5652 0.6624
+ w25_hESC_f40_basehead_s0 0.8749 0.6002 0.7109
+ w25_hESC_f40_aehead_s1 0.7545 0.3781 0.6153
+ w25_hESC_f40_vaehead_s1 0.8210 0.5249 0.6710
+ w25_hESC_f40_pcahead_s1 0.8140 0.5207 0.6538
+ w25_hESC_f40_randhead_s1 0.8602 0.5716 0.6553
+ w25_hESC_f40_basehead_s1 0.8650 0.5805 0.6894
+ w25_hESC_f40_aehead_s2 0.8295 0.5383 0.6816
+ w25_hESC_f40_vaehead_s2 0.8674 0.5721 0.6909
+ w25_hESC_f40_pcahead_s2 0.8662 0.5836 0.6737
+ w25_hESC_f40_randhead_s2 0.8593 0.5659 0.6904
+ w25_hESC_f40_basehead_s2 0.8674 0.5831 0.7040
+ w25_hESC_f40_ease_gene_s0 0.8113 0.4774 0.6666
+ w25_hESC_f40_ease_tf_s0 0.8138 0.4883 0.6669
+ w25_hESC_f40_ease_gene_s1 0.7946 0.4660 0.6243
+ w25_hESC_f40_ease_tf_s1 0.7971 0.4763 0.6244
+ w25_hESC_f40_ease_gene_s2 0.6741 0.2170 0.5884
+ w25_hESC_f40_ease_tf_s2 0.7649 0.4666 0.5873
+ w25_hESC_f40_lr_base_s0 0.8665 0.5905 0.7048
+ w25_hESC_f40_lr_pf_s0 0.8674 0.5941 0.7250
+ w25_hESC_f40_gbt_nox_s0 0.8828 0.6104 0.7200
+ w25_hESC_f40_gbt_pf_s0 0.8826 0.6117 0.7183
+ w25_hESC_f40_gbt_pfgf_s0 0.8855 0.6226 0.7233
+ w25_hESC_f40_lr_base_s1 0.8587 0.5747 0.6852
+ w25_hESC_f40_lr_pf_s1 0.8586 0.5798 0.7061
+ w25_hESC_f40_gbt_nox_s1 0.8676 0.5747 0.6360
+ w25_hESC_f40_gbt_pf_s1 0.8755 0.5922 0.6960
+ w25_hESC_f40_gbt_pfgf_s1 0.8808 0.6124 0.6908
+ w25_hESC_f40_lr_base_s2 0.8623 0.5787 0.7003
+ w25_hESC_f40_lr_pf_s2 0.8620 0.5833 0.7249
+ w25_hESC_f40_gbt_nox_s2 0.8761 0.5869 0.6953
+ w25_hESC_f40_gbt_pf_s2 0.8774 0.5916 0.6967
+ w25_hESC_f40_gbt_pfgf_s2 0.8802 0.6071 0.7078
+ w25_hESC_f40_dcsbm_s0 0.8612 0.5299 0.6753
+ w25_hESC_f40_hpf_s0 0.8753 0.5702 0.7313
+ w25_hESC_f40_lsm_s0 0.8789 0.6096 0.7410
+ w25_hESC_f40_maineff_s0 0.8659 0.5788 0.7154
+ w25_hESC_f40_dcsbm_s1 0.8724 0.5899 0.6930
+ w25_hESC_f40_hpf_s1 0.8671 0.5359 0.6962
+ w25_hESC_f40_lsm_s1 0.8520 0.5394 0.6957
+ w25_hESC_f40_maineff_s1 0.8724 0.5898 0.6928
+ w25_hESC_f40_dcsbm_s2 0.8653 0.5838 0.7072
+ w25_hESC_f40_hpf_s2 0.8571 0.5211 0.7040
+ w25_hESC_f40_lsm_s2 0.8758 0.5953 0.7139
+ w25_hESC_f40_maineff_s2 0.8543 0.5444 0.6963
+ w25_hESC_f60_aehead_s1 0.8803 0.6117 0.7105
+ w25_hESC_f60_vaehead_s1 0.8759 0.5984 0.7029
+ w25_hESC_f60_pcahead_s1 0.8762 0.6113 0.6980
+ w25_hESC_f60_randhead_s1 0.8711 0.5939 0.6851
+ w25_hESC_f60_basehead_s1 0.8777 0.6078 0.7102
+ w25_hESC_f60_aehead_s2 0.8759 0.6027 0.6993
+ w25_hESC_f60_vaehead_s2 0.8723 0.5898 0.6904
+ w25_hESC_f60_pcahead_s2 0.8738 0.6000 0.6969
+ w25_hESC_f60_randhead_s2 0.8673 0.5833 0.7009
+ w25_hESC_f60_basehead_s2 0.8762 0.6034 0.7115
+ w25_hESC_f60_ease_gene_s0 0.8262 0.4759 0.6829
+ w25_hESC_f60_ease_tf_s0 0.8457 0.5383 0.6833
+ w25_hESC_f60_ease_gene_s1 0.8374 0.5110 0.6596
+ w25_hESC_f60_ease_tf_s1 0.8405 0.5257 0.6598
+ w25_hESC_f60_ease_gene_s2 0.8213 0.4885 0.6749
+ w25_hESC_f60_ease_tf_s2 0.8381 0.5467 0.6745
+ w25_hESC_f60_lr_base_s0 0.8695 0.5938 0.7073
+ w25_hESC_f60_lr_pf_s0 0.8700 0.5960 0.7260
+ w25_hESC_f60_gbt_nox_s0 0.8834 0.6078 0.7158
+ w25_hESC_f60_gbt_pf_s0 0.8854 0.6132 0.7256
+ w25_hESC_f60_gbt_pfgf_s0 0.8881 0.6293 0.7224
+ w25_hESC_f60_lr_base_s1 0.8689 0.5935 0.7030
+ w25_hESC_f60_lr_pf_s1 0.8698 0.5976 0.7225
+ w25_hESC_f60_gbt_nox_s1 0.8848 0.6159 0.7135
+ w25_hESC_f60_gbt_pf_s1 0.8841 0.6161 0.7041
+ w25_hESC_f60_gbt_pfgf_s1 0.8892 0.6299 0.7217
+ w25_hESC_f60_lr_base_s2 0.8675 0.5920 0.7103
+ w25_hESC_f60_lr_pf_s2 0.8690 0.5970 0.7326
+ w25_hESC_f60_gbt_nox_s2 0.8830 0.6108 0.7307
+ w25_hESC_f60_gbt_pf_s2 0.8846 0.6137 0.7285
+ w25_hESC_f60_gbt_pfgf_s2 0.8873 0.6251 0.7099
+ w25_hESC_f60_dcsbm_s0 0.8721 0.6039 0.7263
+ w25_hESC_f60_hpf_s0 0.8650 0.5292 0.7033
+ w25_hESC_f60_lsm_s0 0.8837 0.6197 0.7393
+ w25_hESC_f60_maineff_s0 0.8576 0.5560 0.7159
+ w25_hESC_f60_dcsbm_s1 0.8673 0.5794 0.7109
+ w25_hESC_f60_hpf_s1 0.8738 0.5673 0.7146
+ w25_hESC_f60_lsm_s1 0.8835 0.6161 0.7238
+ w25_hESC_f60_maineff_s1 0.8791 0.6073 0.7126
+ w25_hESC_f60_dcsbm_s2 0.8716 0.6031 0.7249
+ w25_hESC_f60_hpf_s2 0.8739 0.5443 0.7078
+ w25_hESC_f60_lsm_s2 0.8826 0.6146 0.7413
+ w25_hESC_f60_maineff_s2 0.8774 0.6018 0.7123
+ w25_hESC_full_aehead_s0 0.8861 0.6194 0.7354
+ w25_hESC_full_vaehead_s0 0.8788 0.6070 0.6899
+ w25_hESC_full_pcahead_s0 0.8827 0.6197 0.7109
+ w25_hESC_full_randhead_s0 0.8754 0.6019 0.7028
+ w25_hESC_full_basehead_s0 0.8806 0.6135 0.7170
+ w25_hESC_full_aehead_s1 0.8817 0.6142 0.7160
+ w25_hESC_full_vaehead_s1 0.8805 0.6082 0.7208
+ w25_hESC_full_pcahead_s1 0.8821 0.6189 0.7109
+ w25_hESC_full_randhead_s1 0.8762 0.6021 0.6931
+ w25_hESC_full_basehead_s1 0.8801 0.6141 0.7177
+ w25_hESC_full_aehead_s2 0.8809 0.6153 0.7102
+ w25_hESC_full_vaehead_s2 0.8788 0.5996 0.6925
+ w25_hESC_full_pcahead_s2 0.8818 0.6153 0.7014
+ w25_hESC_full_randhead_s2 0.8662 0.5859 0.7072
+ w25_hESC_full_basehead_s2 0.8807 0.6141 0.7167
+ w25_hESC_full_ease_gene_s0 0.8551 0.5357 0.6716
+ w25_hESC_full_ease_tf_s0 0.8556 0.5381 0.6717
+ w25_hESC_full_ease_gene_s1 0.8439 0.5117 0.6867
+ w25_hESC_full_ease_tf_s1 0.8607 0.5686 0.6865
+ w25_hESC_full_ease_gene_s2 0.7781 0.3565 0.6666
+ w25_hESC_full_ease_tf_s2 0.8527 0.5678 0.6665
+ w25_hESC_full_lr_base_s0 0.8724 0.5987 0.7147
+ w25_hESC_full_lr_pf_s0 0.8737 0.6025 0.7296
+ w25_hESC_full_gbt_nox_s0 0.8882 0.6204 0.7263
+ w25_hESC_full_gbt_pf_s0 0.8872 0.6198 0.7081
+ w25_hESC_full_gbt_pfgf_s0 0.8919 0.6348 0.7176
+ w25_hESC_full_lr_base_s1 0.8723 0.5988 0.7147
+ w25_hESC_full_lr_pf_s1 0.8738 0.6034 0.7304
+ w25_hESC_full_gbt_nox_s1 0.8856 0.6148 0.7221
+ w25_hESC_full_gbt_pf_s1 0.8860 0.6150 0.7212
+ w25_hESC_full_gbt_pfgf_s1 0.8879 0.6257 0.7185
+ w25_hESC_full_lr_base_s2 0.8724 0.5988 0.7147
+ w25_hESC_full_lr_pf_s2 0.8739 0.6028 0.7298
+ w25_hESC_full_gbt_nox_s2 0.8865 0.6188 0.7151
+ w25_hESC_full_gbt_pf_s2 0.8849 0.6158 0.7058
+ w25_hESC_full_gbt_pfgf_s2 0.8922 0.6358 0.7291
+ w25_hESC_full_dcsbm_s0 0.8743 0.6076 0.7322
+ w25_hESC_full_hpf_s0 0.8648 0.5092 0.7060
+ w25_hESC_full_lsm_s0 0.8655 0.5775 0.7234
+ w25_hESC_full_maineff_s0 0.8526 0.5435 0.7184
+ w25_hESC_full_dcsbm_s1 0.8733 0.6013 0.7244
+ w25_hESC_full_hpf_s1 0.8846 0.6112 0.7295
+ w25_hESC_full_lsm_s1 0.8875 0.6269 0.7558
+ w25_hESC_full_maineff_s1 0.8805 0.6104 0.7201
+ w25_hESC_full_dcsbm_s2 0.8743 0.6073 0.7307
+ w25_hESC_full_hpf_s2 0.8548 0.4676 0.7065
+ w25_hESC_full_lsm_s2 0.8509 0.5397 0.7257
+ w25_hESC_full_maineff_s2 0.8498 0.5376 0.7168
+ w25_hHEP_f10_aehead_s0 0.8471 0.7424 0.7096
+ w25_hHEP_f10_vaehead_s0 0.8386 0.7274 0.7045
+ w25_hHEP_f10_pcahead_s0 0.8523 0.7482 0.7058
+ w25_hHEP_f10_randhead_s0 0.8331 0.7193 0.6778
+ w25_hHEP_f10_basehead_s0 0.8500 0.7466 0.6981
+ w25_hHEP_f10_aehead_s1 0.8458 0.7432 0.6858
+ w25_hHEP_f10_vaehead_s1 0.8188 0.7059 0.6713
+ w25_hHEP_f10_pcahead_s1 0.7667 0.6216 0.6691
+ w25_hHEP_f10_randhead_s1 0.8297 0.7228 0.6407
+ w25_hHEP_f10_basehead_s1 0.8417 0.7425 0.6556
+ w25_hHEP_f10_aehead_s2 0.8482 0.7483 0.6759
+ w25_hHEP_f10_vaehead_s2 0.8526 0.7514 0.6709
+ w25_hHEP_f10_pcahead_s2 0.8528 0.7482 0.7036
+ w25_hHEP_f10_randhead_s2 0.8074 0.6916 0.6601
+ w25_hHEP_f10_basehead_s2 0.6456 0.5772 0.6906
+ w25_hHEP_f10_ease_gene_s0 0.7091 0.5733 0.5972
+ w25_hHEP_f10_ease_tf_s0 0.7154 0.5917 0.5972
+ w25_hHEP_f10_ease_gene_s1 0.7039 0.5842 0.5910
+ w25_hHEP_f10_ease_tf_s1 0.7054 0.5878 0.5912
+ w25_hHEP_f10_ease_gene_s2 0.7109 0.5851 0.6072
+ w25_hHEP_f10_ease_tf_s2 0.7124 0.5892 0.6073
+ w25_hHEP_f10_lr_base_s0 0.8454 0.7438 0.6975
+ w25_hHEP_f10_lr_pf_s0 0.8505 0.7499 0.7093
+ w25_hHEP_f10_gbt_nox_s0 0.8456 0.7394 0.6867
+ w25_hHEP_f10_gbt_pf_s0 0.8410 0.7352 0.6714
+ w25_hHEP_f10_gbt_pfgf_s0 0.8592 0.7584 0.7120
+ w25_hHEP_f10_lr_base_s1 0.8426 0.7382 0.6617
+ w25_hHEP_f10_lr_pf_s1 0.8483 0.7428 0.6764
+ w25_hHEP_f10_gbt_nox_s1 0.8426 0.7279 0.6446
+ w25_hHEP_f10_gbt_pf_s1 0.8483 0.7367 0.6662
+ w25_hHEP_f10_gbt_pfgf_s1 0.8565 0.7517 0.6892
+ w25_hHEP_f10_lr_base_s2 0.8473 0.7449 0.6925
+ w25_hHEP_f10_lr_pf_s2 0.8524 0.7500 0.7061
+ w25_hHEP_f10_gbt_nox_s2 0.8448 0.7347 0.6374
+ w25_hHEP_f10_gbt_pf_s2 0.8513 0.7473 0.6786
+ w25_hHEP_f10_gbt_pfgf_s2 0.8635 0.7680 0.6903
+ w25_hHEP_f10_dcsbm_s0 0.8201 0.6776 0.7120
+ w25_hHEP_f10_hpf_s0 0.8541 0.7432 0.7100
+ w25_hHEP_f10_lsm_s0 0.8472 0.7371 0.7079
+ w25_hHEP_f10_maineff_s0 0.8202 0.6758 0.7112
+ w25_hHEP_f10_dcsbm_s1 0.8203 0.6770 0.6785
+ w25_hHEP_f10_hpf_s1 0.8139 0.6631 0.6557
+ w25_hHEP_f10_lsm_s1 0.8206 0.6780 0.6824
+ w25_hHEP_f10_maineff_s1 0.8198 0.6749 0.6722
+ w25_hHEP_f10_dcsbm_s2 0.8434 0.7288 0.6644
+ w25_hHEP_f10_hpf_s2 0.8103 0.6629 0.6924
+ w25_hHEP_f10_lsm_s2 0.8198 0.6751 0.6713
+ w25_hHEP_f10_maineff_s2 0.8212 0.6792 0.7109
+ w25_hHEP_f20_aehead_s0 0.8152 0.7010 0.7258
+ w25_hHEP_f20_vaehead_s0 0.8454 0.7364 0.7240
+ w25_hHEP_f20_pcahead_s0 0.8697 0.7791 0.7371
+ w25_hHEP_f20_randhead_s0 0.8516 0.7543 0.7200
+ w25_hHEP_f20_basehead_s0 0.8677 0.7769 0.7313
+ w25_hHEP_f20_aehead_s1 0.8732 0.7926 0.7354
+ w25_hHEP_f20_vaehead_s1 0.8710 0.7918 0.7348
+ w25_hHEP_f20_pcahead_s1 0.8709 0.7863 0.7369
+ w25_hHEP_f20_randhead_s1 0.8641 0.7740 0.7197
+ w25_hHEP_f20_basehead_s1 0.8723 0.7883 0.7312
+ w25_hHEP_f20_aehead_s2 0.8723 0.7846 0.7300
+ w25_hHEP_f20_vaehead_s2 0.8250 0.7101 0.7179
+ w25_hHEP_f20_pcahead_s2 0.8716 0.7841 0.7370
+ w25_hHEP_f20_randhead_s2 0.8645 0.7765 0.7065
+ w25_hHEP_f20_basehead_s2 0.8732 0.7880 0.7196
+ w25_hHEP_f20_ease_gene_s0 0.7773 0.6605 0.6851
+ w25_hHEP_f20_ease_tf_s0 0.7931 0.6925 0.6848
+ w25_hHEP_f20_ease_gene_s1 0.8051 0.7024 0.6951
+ w25_hHEP_f20_ease_tf_s1 0.8072 0.7067 0.6951
+ w25_hHEP_f20_ease_gene_s2 0.8204 0.7217 0.7267
+ w25_hHEP_f20_ease_tf_s2 0.8211 0.7230 0.7268
+ w25_hHEP_f20_lr_base_s0 0.8608 0.7726 0.7262
+ w25_hHEP_f20_lr_pf_s0 0.8654 0.7769 0.7364
+ w25_hHEP_f20_gbt_nox_s0 0.8695 0.7783 0.7228
+ w25_hHEP_f20_gbt_pf_s0 0.8683 0.7742 0.6985
+ w25_hHEP_f20_gbt_pfgf_s0 0.8737 0.7859 0.7378
+ w25_hHEP_f20_lr_base_s1 0.8650 0.7822 0.7316
+ w25_hHEP_f20_lr_pf_s1 0.8698 0.7854 0.7419
+ w25_hHEP_f20_gbt_nox_s1 0.8741 0.7865 0.7260
+ w25_hHEP_f20_gbt_pf_s1 0.8744 0.7899 0.7297
+ w25_hHEP_f20_gbt_pfgf_s1 0.8794 0.7937 0.7337
+ w25_hHEP_f20_lr_base_s2 0.8665 0.7822 0.7429
+ w25_hHEP_f20_lr_pf_s2 0.8717 0.7862 0.7522
+ w25_hHEP_f20_gbt_nox_s2 0.8727 0.7780 0.6870
+ w25_hHEP_f20_gbt_pf_s2 0.8729 0.7790 0.6874
+ w25_hHEP_f20_gbt_pfgf_s2 0.8794 0.7961 0.7089
+ w25_hHEP_f20_dcsbm_s0 0.8573 0.7590 0.7168
+ w25_hHEP_f20_hpf_s0 0.8714 0.7890 0.7470
+ w25_hHEP_f20_lsm_s0 0.8338 0.7096 0.7415
+ w25_hHEP_f20_maineff_s0 0.8222 0.6840 0.7427
+ w25_hHEP_f20_dcsbm_s1 0.8211 0.6801 0.7384
+ w25_hHEP_f20_hpf_s1 0.8727 0.7917 0.7347
+ w25_hHEP_f20_lsm_s1 0.8725 0.7931 0.7365
+ w25_hHEP_f20_maineff_s1 0.8210 0.6803 0.7382
+ w25_hHEP_f20_dcsbm_s2 0.8571 0.7648 0.7504
+ w25_hHEP_f20_hpf_s2 0.8699 0.7707 0.7379
+ w25_hHEP_f20_lsm_s2 0.8587 0.7653 0.7528
+ w25_hHEP_f20_maineff_s2 0.8676 0.7812 0.7533
+ w25_hHEP_f40_aehead_s0 0.8884 0.8115 0.7641
+ w25_hHEP_f40_vaehead_s0 0.8874 0.8108 0.7364
+ w25_hHEP_f40_pcahead_s0 0.8841 0.8064 0.7679
+ w25_hHEP_f40_randhead_s0 0.8741 0.7879 0.7616
+ w25_hHEP_f40_basehead_s0 0.8882 0.8107 0.7567
+ w25_hHEP_f40_aehead_s1 0.8878 0.8192 0.7481
+ w25_hHEP_f40_vaehead_s1 0.8897 0.8219 0.7687
+ w25_hHEP_f40_pcahead_s1 0.8895 0.8170 0.7660
+ w25_hHEP_f40_randhead_s1 0.8828 0.8093 0.7597
+ w25_hHEP_f40_basehead_s1 0.8817 0.8121 0.7594
+ w25_hHEP_f40_aehead_s2 0.8884 0.8159 0.7545
+ w25_hHEP_f40_vaehead_s2 0.8918 0.8222 0.7569
+ w25_hHEP_f40_pcahead_s2 0.8870 0.8140 0.7497
+ w25_hHEP_f40_randhead_s2 0.8647 0.7891 0.7619
+ w25_hHEP_f40_basehead_s2 0.8898 0.8186 0.7633
+ w25_hHEP_f40_ease_gene_s0 0.7688 0.5920 0.7168
+ w25_hHEP_f40_ease_tf_s0 0.8487 0.7533 0.7158
+ w25_hHEP_f40_ease_gene_s1 0.8370 0.7324 0.7139
+ w25_hHEP_f40_ease_tf_s1 0.8598 0.7726 0.7135
+ w25_hHEP_f40_ease_gene_s2 0.8463 0.7352 0.7467
+ w25_hHEP_f40_ease_tf_s2 0.8665 0.7752 0.7465
+ w25_hHEP_f40_lr_base_s0 0.8820 0.8068 0.7597
+ w25_hHEP_f40_lr_pf_s0 0.8866 0.8111 0.7689
+ w25_hHEP_f40_gbt_nox_s0 0.8865 0.8028 0.7315
+ w25_hHEP_f40_gbt_pf_s0 0.8865 0.8009 0.7314
+ w25_hHEP_f40_gbt_pfgf_s0 0.8924 0.8177 0.7652
+ w25_hHEP_f40_lr_base_s1 0.8834 0.8125 0.7646
+ w25_hHEP_f40_lr_pf_s1 0.8877 0.8165 0.7729
+ w25_hHEP_f40_gbt_nox_s1 0.8931 0.8211 0.7748
+ w25_hHEP_f40_gbt_pf_s1 0.8938 0.8231 0.7541
+ w25_hHEP_f40_gbt_pfgf_s1 0.8920 0.8193 0.7680
+ w25_hHEP_f40_lr_base_s2 0.8845 0.8141 0.7670
+ w25_hHEP_f40_lr_pf_s2 0.8891 0.8174 0.7747
+ w25_hHEP_f40_gbt_nox_s2 0.8944 0.8240 0.7750
+ w25_hHEP_f40_gbt_pf_s2 0.8951 0.8252 0.7723
+ w25_hHEP_f40_gbt_pfgf_s2 0.8945 0.8246 0.7579
+ w25_hHEP_f40_dcsbm_s1 0.8870 0.8217 0.7716
+ w25_hHEP_f40_hpf_s1 0.8871 0.8188 0.7644
+ w25_hHEP_f40_lsm_s1 0.8889 0.8237 0.7679
+ w25_hHEP_f40_maineff_s1 0.8834 0.8158 0.7684
+ w25_hHEP_f40_dcsbm_s2 0.8786 0.8122 0.7834
+ w25_hHEP_f40_hpf_s2 0.8879 0.8166 0.7702
+ w25_hHEP_f40_lsm_s2 0.8774 0.8063 0.7762
+ w25_hHEP_f40_maineff_s2 0.8252 0.6916 0.7735
+ w25_hHEP_f60_dcsbm_s0 0.8974 0.8365 0.7803
+ w25_hHEP_f60_hpf_s0 0.8926 0.8144 0.7651
+ w25_hHEP_f60_lsm_s0 0.8999 0.8398 0.7990
+ w25_hHEP_f60_maineff_s0 0.8913 0.8275 0.7864
+ w25_mESC_f60_ease_gene_s0 0.9128 0.8140 0.7800
+ w25_mESC_f60_ease_tf_s0 0.9267 0.8507 0.7791
+ w25_mESC_f60_ease_gene_s1 0.9132 0.8166 0.7818
+ w25_mESC_f60_ease_tf_s1 0.9268 0.8544 0.7806
+ w25_mESC_f60_ease_gene_s2 0.9287 0.8553 0.7828
+ w25_mESC_f60_ease_tf_s2 0.9291 0.8575 0.7826
+ w25_mESC_f60_lr_base_s0 0.9203 0.8523 0.7567
+ w25_mESC_f60_lr_pf_s0 0.9207 0.8519 0.7606
+ w25_mESC_f60_gbt_nox_s0 0.9258 0.8557 0.7616
+ w25_mESC_f60_gbt_pf_s0 0.9266 0.8576 0.7630
+ w25_mESC_f60_gbt_pfgf_s0 0.9268 0.8593 0.7717
+ w25_mESC_f60_dcsbm_s0 0.9323 0.8755 0.8256
+ w25_mESC_f60_hpf_s0 0.9230 0.8331 0.7864
+ w25_mESC_f60_lsm_s0 0.9320 0.8734 0.8189
+ w25_mESC_f60_maineff_s0 0.8699 0.7350 0.7640
+ w25_mESC_f60_dcsbm_s1 0.9334 0.8749 0.8140
+ w25_mESC_f60_hpf_s1 0.9298 0.8667 0.8159
+ w25_mESC_f60_lsm_s1 0.9319 0.8737 0.8153
+ w25_mESC_f60_maineff_s1 0.9171 0.8502 0.7650
+ w25_mESC_f60_dcsbm_s2 0.9297 0.8723 0.8255
+ w25_mESC_f60_hpf_s2 0.9317 0.8702 0.8195
+ w25_mESC_f60_lsm_s2 0.9319 0.8743 0.8194
+ w25_mESC_f60_maineff_s2 0.8698 0.7345 0.7655
+ w25_mESC_full_aehead_s0 0.9300 0.8661 0.7753
+ w25_mESC_full_vaehead_s0 0.9290 0.8638 0.7848
+ w25_mESC_full_pcahead_s0 0.9307 0.8670 0.7879
+ w25_mESC_full_randhead_s0 0.9135 0.8428 0.7557
+ w25_mESC_full_basehead_s0 0.9245 0.8563 0.7605
+ w25_mESC_full_aehead_s1 0.9300 0.8661 0.7846
+ w25_mESC_full_vaehead_s1 0.9301 0.8667 0.7805
+ w25_mESC_full_pcahead_s1 0.9302 0.8666 0.7856
+ w25_mESC_full_randhead_s1 0.9249 0.8575 0.7575
+ w25_mESC_full_basehead_s1 0.9239 0.8564 0.7643
+ w25_mESC_full_aehead_s2 0.9299 0.8663 0.7747
+ w25_mESC_full_vaehead_s2 0.9311 0.8679 0.7850
+ w25_mESC_full_pcahead_s2 0.9309 0.8680 0.7835
+ w25_mESC_full_randhead_s2 0.9239 0.8559 0.7478
+ w25_mESC_full_basehead_s2 0.9245 0.8557 0.7587
+ w25_mESC_full_ease_gene_s0 0.9333 0.8675 0.8090
+ w25_mESC_full_ease_tf_s0 0.9330 0.8676 0.8086
+ w25_mESC_full_ease_gene_s1 0.9301 0.8569 0.8033
+ w25_mESC_full_ease_tf_s1 0.9362 0.8729 0.8017
+ w25_mESC_full_ease_gene_s2 0.9301 0.8569 0.8033
+ w25_mESC_full_ease_tf_s2 0.9362 0.8729 0.8017
+ w25_mESC_full_lr_base_s0 0.9219 0.8561 0.7626
+ w25_mESC_full_lr_pf_s0 0.9224 0.8557 0.7666
+ w25_mESC_full_gbt_nox_s0 0.9272 0.8600 0.7670
+ w25_mESC_full_gbt_pf_s0 0.9277 0.8613 0.7672
+ w25_mESC_full_gbt_pfgf_s0 0.9281 0.8622 0.7822
+ w25_mESC_full_lr_base_s1 0.9219 0.8561 0.7626
+ w25_mESC_full_lr_pf_s1 0.9224 0.8557 0.7667
+ w25_mESC_full_gbt_nox_s1 0.9270 0.8598 0.7680
+ w25_mESC_full_gbt_pf_s1 0.9271 0.8602 0.7685
+ w25_mESC_full_gbt_pfgf_s1 0.9282 0.8626 0.7796
+ w25_mESC_full_lr_base_s2 0.9220 0.8561 0.7626
+ w25_mESC_full_lr_pf_s2 0.9224 0.8557 0.7666
+ w25_mESC_full_gbt_nox_s2 0.9267 0.8591 0.7647
+ w25_mESC_full_gbt_pf_s2 0.9274 0.8607 0.7735
+ w25_mESC_full_gbt_pfgf_s2 0.9280 0.8623 0.7799
+ w25_mESC_full_dcsbm_s0 0.9372 0.8830 0.8336
+ w25_mESC_full_hpf_s0 0.9343 0.8759 0.8263
+ w25_mESC_full_lsm_s0 0.9349 0.8787 0.8231
+ w25_mESC_full_maineff_s0 0.9175 0.8513 0.7668
+ w25_mESC_full_dcsbm_s1 0.9367 0.8824 0.8325
+ w25_mESC_full_hpf_s1 0.9336 0.8660 0.8111
+ w25_mESC_full_lsm_s1 0.9348 0.8786 0.8229
+ w25_mESC_full_maineff_s1 0.9175 0.8513 0.7668
+ w25_mESC_full_dcsbm_s2 0.9361 0.8815 0.8325
+ w25_mESC_full_hpf_s2 0.9344 0.8741 0.8265
+ w25_mESC_full_lsm_s2 0.9348 0.8787 0.8228
+ w25_mESC_full_maineff_s2 0.9191 0.8534 0.7670
+ w25_mHSC-E_f20_aehead_s0 0.8992 0.9228 0.6801
+ w25_mHSC-E_f20_vaehead_s0 0.9002 0.9214 0.6949
+ w25_mHSC-E_f20_pcahead_s0 0.9017 0.9230 0.7120
+ w25_mHSC-E_f20_randhead_s0 0.8938 0.9135 0.6899
+ w25_mHSC-E_f20_basehead_s0 0.9017 0.9201 0.7225
+ w25_mHSC-E_f20_aehead_s1 0.8998 0.9210 0.7210
+ w25_mHSC-E_f20_vaehead_s1 0.8973 0.9213 0.6768
+ w25_mHSC-E_f20_pcahead_s1 0.9012 0.9238 0.6870
+ w25_mHSC-E_f20_randhead_s1 0.8870 0.9042 0.6518
+ w25_mHSC-E_f20_basehead_s1 0.8740 0.9003 0.6629
+ w25_mHSC-E_f20_aehead_s2 0.8990 0.9210 0.6886
+ w25_mHSC-E_f20_vaehead_s2 0.8989 0.9206 0.6917
+ w25_mHSC-E_f20_pcahead_s2 0.8953 0.9158 0.6791
+ w25_mHSC-E_f20_randhead_s2 0.8872 0.9077 0.6638
+ w25_mHSC-E_f20_basehead_s2 0.8980 0.9138 0.6655
+ w25_mHSC-E_f20_ease_gene_s0 0.8150 0.8478 0.6822
+ w25_mHSC-E_f20_ease_tf_s0 0.8159 0.8487 0.6824
+ w25_mHSC-E_f20_ease_gene_s1 0.8123 0.8455 0.6686
+ w25_mHSC-E_f20_ease_tf_s1 0.8166 0.8499 0.6685
+ w25_mHSC-E_f20_ease_gene_s2 0.8227 0.8470 0.6806
+ w25_mHSC-E_f20_ease_tf_s2 0.7575 0.8029 0.6429
+ w25_mHSC-E_f20_lr_base_s0 0.8980 0.9190 0.6833
+ w25_mHSC-E_f20_lr_pf_s0 0.8988 0.9201 0.6948
+ w25_mHSC-E_f20_gbt_nox_s0 0.9037 0.9229 0.7176
+ w25_mHSC-E_f20_gbt_pf_s0 0.9047 0.9234 0.7285
+ w25_mHSC-E_f20_gbt_pfgf_s0 0.9097 0.9314 0.7245
+ w25_mHSC-E_f20_lr_base_s1 0.8929 0.9135 0.6614
+ w25_mHSC-E_f20_lr_pf_s1 0.8938 0.9142 0.6679
+ w25_mHSC-E_f20_gbt_nox_s1 0.8939 0.9117 0.6830
+ w25_mHSC-E_f20_gbt_pf_s1 0.8944 0.9147 0.6895
+ w25_mHSC-E_f20_gbt_pfgf_s1 0.9059 0.9295 0.7615
+ w25_mHSC-E_f20_lr_base_s2 0.8959 0.9131 0.6734
+ w25_mHSC-E_f20_lr_pf_s2 0.8967 0.9141 0.6827
+ w25_mHSC-E_f20_gbt_nox_s2 0.8993 0.9163 0.6789
+ w25_mHSC-E_f20_gbt_pf_s2 0.9018 0.9202 0.7075
+ w25_mHSC-E_f20_gbt_pfgf_s2 0.9085 0.9303 0.7401
+ w25_mHSC-E_f20_dcsbm_s0 0.8985 0.9185 0.6646
+ w25_mHSC-E_f20_hpf_s0 0.8947 0.9055 0.6873
+ w25_mHSC-E_f20_lsm_s0 0.9015 0.9208 0.6972
+ w25_mHSC-E_f20_maineff_s0 0.8721 0.8836 0.7047
+ w25_mHSC-E_f20_dcsbm_s1 0.8943 0.9134 0.6706
+ w25_mHSC-E_f20_hpf_s1 0.8950 0.9109 0.6535
+ w25_mHSC-E_f20_lsm_s1 0.8992 0.9184 0.6732
+ w25_mHSC-E_f20_maineff_s1 0.8943 0.9134 0.6706
+ w25_mHSC-E_f20_dcsbm_s2 0.8705 0.8811 0.6776
+ w25_mHSC-E_f20_hpf_s2 0.8702 0.8716 0.6627
+ w25_mHSC-E_f20_lsm_s2 0.8722 0.8834 0.6937
+ w25_mHSC-E_f20_maineff_s2 0.8712 0.8819 0.6766
+ w25_mHSC-E_f40_aehead_s0 0.9129 0.9336 0.7187
+ w25_mHSC-E_f40_vaehead_s0 0.9152 0.9354 0.7176
+ w25_mHSC-E_f40_pcahead_s0 0.9144 0.9341 0.7190
+ w25_mHSC-E_f40_randhead_s0 0.9089 0.9288 0.7161
+ w25_mHSC-E_f40_basehead_s0 0.9044 0.9232 0.6893
+ w25_mHSC-E_f40_aehead_s1 0.9085 0.9296 0.7110
+ w25_mHSC-E_f40_vaehead_s1 0.9068 0.9297 0.6927
+ w25_mHSC-E_f40_pcahead_s1 0.9100 0.9328 0.7000
+ w25_mHSC-E_f40_randhead_s1 0.9038 0.9236 0.6896
+ w25_mHSC-E_f40_basehead_s1 0.8849 0.9135 0.6952
+ w25_mHSC-E_f40_aehead_s2 0.9121 0.9328 0.7446
+ w25_mHSC-E_f40_vaehead_s2 0.9136 0.9327 0.7161
+ w25_mHSC-E_f40_pcahead_s2 0.9153 0.9342 0.7342
+ w25_mHSC-E_f40_randhead_s2 0.9080 0.9249 0.7032
+ w25_mHSC-E_f40_basehead_s2 0.9077 0.9231 0.7079
+ w25_mHSC-E_f40_ease_gene_s0 0.8779 0.8961 0.6806
+ w25_mHSC-E_f40_ease_tf_s0 0.8786 0.8968 0.6806
+ w25_mHSC-E_f40_ease_gene_s1 0.8721 0.8945 0.6758
+ w25_mHSC-E_f40_ease_tf_s1 0.8728 0.8952 0.6758
+ w25_mHSC-E_f40_ease_gene_s2 0.8801 0.8954 0.6881
+ w25_mHSC-E_f40_ease_tf_s2 0.8848 0.9000 0.6880
+ w25_mHSC-E_f40_lr_base_s0 0.9086 0.9290 0.6990
+ w25_mHSC-E_f40_lr_pf_s0 0.9094 0.9299 0.7067
+ w25_mHSC-E_f40_gbt_nox_s0 0.9139 0.9327 0.7406
+ w25_mHSC-E_f40_gbt_pf_s0 0.9146 0.9330 0.7490
+ w25_mHSC-E_f40_gbt_pfgf_s0 0.9194 0.9398 0.7593
+ w25_mHSC-E_f40_lr_base_s1 0.9057 0.9266 0.6939
+ w25_mHSC-E_f40_lr_pf_s1 0.9065 0.9276 0.7017
+ w25_mHSC-E_f40_gbt_nox_s1 0.9085 0.9291 0.7564
+ w25_mHSC-E_f40_gbt_pf_s1 0.9090 0.9299 0.7455
+ w25_mHSC-E_f40_gbt_pfgf_s1 0.9150 0.9366 0.7628
+ w25_mHSC-E_f40_lr_base_s2 0.9073 0.9255 0.7084
+ w25_mHSC-E_f40_lr_pf_s2 0.9079 0.9262 0.7156
+ w25_mHSC-E_f40_gbt_nox_s2 0.9131 0.9300 0.7502
+ w25_mHSC-E_f40_gbt_pf_s2 0.9134 0.9313 0.7434
+ w25_mHSC-E_f40_gbt_pfgf_s2 0.9197 0.9392 0.7614
+ w25_mHSC-E_f40_dcsbm_s0 0.9065 0.9278 0.7039
+ w25_mHSC-E_f40_hpf_s0 0.9053 0.9195 0.7061
+ w25_mHSC-E_f40_lsm_s0 0.9146 0.9343 0.7170
+ w25_mHSC-E_f40_maineff_s0 0.9083 0.9286 0.7148
+ w25_mHSC-E_f40_dcsbm_s1 0.9062 0.9286 0.7018
+ w25_mHSC-E_f40_hpf_s1 0.9003 0.9122 0.6997
+ w25_mHSC-E_f40_lsm_s1 0.9023 0.9236 0.7180
+ w25_mHSC-E_f40_maineff_s1 0.8753 0.8887 0.7020
+ w25_mHSC-E_f40_dcsbm_s2 0.9101 0.9288 0.6998
+ w25_mHSC-E_f40_hpf_s2 0.9114 0.9289 0.7173
+ w25_mHSC-E_f40_lsm_s2 0.9042 0.9247 0.7277
+ w25_mHSC-E_f40_maineff_s2 0.9073 0.9280 0.7216
+ w25_mHSC-E_f60_aehead_s0 0.9189 0.9382 0.7268
+ w25_mHSC-E_f60_vaehead_s0 0.9217 0.9411 0.7288
+ w25_mHSC-E_f60_pcahead_s0 0.9215 0.9411 0.7369
+ w25_mHSC-E_f60_randhead_s0 0.9151 0.9349 0.7096
+ w25_mHSC-E_f60_basehead_s0 0.9175 0.9360 0.7122
+ w25_mHSC-E_f60_aehead_s1 0.9190 0.9389 0.7338
+ w25_mHSC-E_f60_vaehead_s1 0.9175 0.9378 0.7248
+ w25_mHSC-E_f60_pcahead_s1 0.9189 0.9390 0.7292
+ w25_mHSC-E_f60_randhead_s1 0.9128 0.9318 0.7083
+ w25_mHSC-E_f60_basehead_s1 0.9147 0.9338 0.7018
+ w25_mHSC-E_f60_aehead_s2 0.9148 0.9341 0.7212
+ w25_mHSC-E_f60_vaehead_s2 0.9180 0.9378 0.7280
+ w25_mHSC-E_f60_pcahead_s2 0.9200 0.9390 0.7338
+ w25_mHSC-E_f60_randhead_s2 0.9070 0.9267 0.7085
+ w25_mHSC-E_f60_basehead_s2 0.9157 0.9328 0.7048
+ w25_mHSC-E_f60_ease_gene_s0 0.8779 0.8983 0.7115
+ w25_mHSC-E_f60_ease_tf_s0 0.8981 0.9167 0.7106
+ w25_mHSC-E_f60_ease_gene_s1 0.8738 0.8923 0.7193
+ w25_mHSC-E_f60_ease_tf_s1 0.8950 0.9127 0.7194
+ w25_mHSC-E_f60_ease_gene_s2 0.8972 0.9133 0.7003
+ w25_mHSC-E_f60_ease_tf_s2 0.8978 0.9140 0.7003
+ w25_mHSC-E_f60_lr_base_s0 0.9149 0.9353 0.7161
+ w25_mHSC-E_f60_lr_pf_s0 0.9157 0.9359 0.7232
+ w25_mHSC-E_f60_gbt_nox_s0 0.9204 0.9383 0.7608
+ w25_mHSC-E_f60_gbt_pf_s0 0.9210 0.9389 0.7585
+ w25_mHSC-E_f60_gbt_pfgf_s0 0.9248 0.9433 0.7777
+ w25_mHSC-E_f60_lr_base_s1 0.9131 0.9335 0.7037
+ w25_mHSC-E_f60_lr_pf_s1 0.9137 0.9339 0.7099
+ w25_mHSC-E_f60_gbt_nox_s1 0.9152 0.9321 0.7536
+ w25_mHSC-E_f60_gbt_pf_s1 0.9170 0.9358 0.7711
+ w25_mHSC-E_f60_gbt_pfgf_s1 0.9215 0.9409 0.7831
+ w25_mHSC-E_f60_lr_base_s2 0.9128 0.9313 0.7066
+ w25_mHSC-E_f60_lr_pf_s2 0.9135 0.9321 0.7136
+ w25_mHSC-E_f60_gbt_nox_s2 0.9185 0.9364 0.7405
+ w25_mHSC-E_f60_gbt_pf_s2 0.9187 0.9369 0.7550
+ w25_mHSC-E_f60_gbt_pfgf_s2 0.9223 0.9415 0.7623
+ w25_mHSC-E_f60_dcsbm_s0 0.9125 0.9332 0.7312
+ w25_mHSC-E_f60_hpf_s0 0.9178 0.9376 0.7319
+ w25_mHSC-E_f60_lsm_s0 0.9119 0.9326 0.7465
+ w25_mHSC-E_f60_maineff_s0 0.9119 0.9333 0.7321
+ w25_mHSC-E_f60_dcsbm_s1 0.9064 0.9258 0.7354
+ w25_mHSC-E_f60_hpf_s1 0.9139 0.9336 0.7165
+ w25_mHSC-E_f60_lsm_s1 0.9203 0.9405 0.7305
+ w25_mHSC-E_f60_maineff_s1 0.9103 0.9315 0.7172
+ w25_mHSC-E_f60_dcsbm_s2 0.9181 0.9388 0.7399
+ w25_mHSC-E_f60_hpf_s2 0.9185 0.9389 0.7304
+ w25_mHSC-E_f60_lsm_s2 0.9209 0.9405 0.7375
+ w25_mHSC-E_f60_maineff_s2 0.9113 0.9320 0.7245
+ w25_mHSC-E_full_aehead_s0 0.9221 0.9413 0.7293
+ w25_mHSC-E_full_vaehead_s0 0.9230 0.9420 0.7352
+ w25_mHSC-E_full_pcahead_s0 0.9250 0.9435 0.7410
+ w25_mHSC-E_full_randhead_s0 0.9136 0.9321 0.7155
+ w25_mHSC-E_full_basehead_s0 0.9200 0.9379 0.7172
+ w25_mHSC-E_full_aehead_s1 0.9231 0.9415 0.7463
+ w25_mHSC-E_full_vaehead_s1 0.9214 0.9406 0.7350
+ w25_mHSC-E_full_pcahead_s1 0.9240 0.9429 0.7394
+ w25_mHSC-E_full_randhead_s1 0.9188 0.9369 0.7161
+ w25_mHSC-E_full_basehead_s1 0.8960 0.9249 0.7192
+ w25_mHSC-E_full_aehead_s2 0.9203 0.9392 0.7255
+ w25_mHSC-E_full_vaehead_s2 0.9228 0.9415 0.7363
+ w25_mHSC-E_full_pcahead_s2 0.9243 0.9427 0.7356
+ w25_mHSC-E_full_randhead_s2 0.9197 0.9382 0.7234
+ w25_mHSC-E_full_basehead_s2 0.9194 0.9372 0.7188
+ w25_mHSC-E_full_dcsbm_s0 0.9182 0.9390 0.7483
+ w25_mHSC-E_full_hpf_s0 0.9084 0.9114 0.7273
+ w25_mHSC-E_full_lsm_s0 0.9247 0.9442 0.7460
+ w25_mHSC-E_full_maineff_s0 0.9136 0.9345 0.7312
+ w25_mHSC-E_full_dcsbm_s1 0.9208 0.9402 0.7351
+ w25_mHSC-E_full_hpf_s1 0.9130 0.9241 0.7300
+ w25_mHSC-E_full_lsm_s1 0.9247 0.9443 0.7465
+ w25_mHSC-E_full_maineff_s1 0.9175 0.9373 0.7310
+ w25_mHSC-E_full_dcsbm_s2 0.9131 0.9333 0.7540
+ w25_mHSC-E_full_hpf_s2 0.9118 0.9201 0.7219
+ w25_mHSC-E_full_lsm_s2 0.9243 0.9436 0.7467
+ w25_mHSC-E_full_maineff_s2 0.8738 0.8862 0.7311
+ w25_hESC_f10_aehead_s0 0.8377 0.5254 0.6129
+ w25_hESC_f10_vaehead_s0 0.8371 0.5217 0.6200
+ w25_hESC_f10_pcahead_s0 0.8032 0.4941 0.6160
+ w25_hESC_f10_randhead_s0 0.8302 0.4815 0.5671
+ w25_hESC_f10_basehead_s0 0.8051 0.4578 0.4465
+ w25_hESC_f10_aehead_s1 0.8298 0.5192 0.5818
+ w25_hESC_f10_vaehead_s1 0.7619 0.3993 0.5665
+ w25_hESC_f10_pcahead_s1 0.7336 0.3561 0.5699
+ w25_hESC_f10_randhead_s1 0.8181 0.4886 0.5693
+ w25_hESC_f10_basehead_s1 0.8340 0.5168 0.5757
+ w25_hESC_f10_aehead_s2 0.7945 0.4788 0.6186
+ w25_hESC_f10_vaehead_s2 0.7833 0.4673 0.5933
+ w25_hESC_f10_pcahead_s2 0.8260 0.5169 0.5790
+ w25_hESC_f10_randhead_s2 0.8199 0.4987 0.5755
+ w25_hESC_f10_basehead_s2 0.3886 0.1396 0.6131
+ w25_hESC_f10_ease_gene_s0 0.5928 0.2322 0.5173
+ w25_hESC_f10_ease_tf_s0 0.5925 0.2380 0.5208
+ w25_hESC_f10_ease_gene_s1 0.5588 0.1733 0.5155
+ w25_hESC_f10_ease_tf_s1 0.5700 0.2212 0.5197
+ w25_hESC_f10_ease_gene_s2 0.5826 0.2404 0.5063
+ w25_hESC_f10_ease_tf_s2 0.5832 0.2495 0.5062
+ w25_hESC_f10_lr_base_s0 0.8516 0.5428 0.6411
+ w25_hESC_f10_lr_pf_s0 0.8477 0.5537 0.6827
+ w25_hESC_f10_gbt_nox_s0 0.8586 0.5460 0.6491
+ w25_hESC_f10_gbt_pf_s0 0.8539 0.5395 0.6313
+ w25_hESC_f10_gbt_pfgf_s0 0.8553 0.5534 0.6463
+ w25_hESC_f10_lr_base_s1 0.8355 0.5202 0.5884
+ w25_hESC_f10_lr_pf_s1 0.8353 0.5357 0.6333
+ w25_hESC_f10_gbt_nox_s1 0.8492 0.5388 0.6234
+ w25_hESC_f10_gbt_pf_s1 0.8484 0.5228 0.6225
+ w25_hESC_f10_gbt_pfgf_s1 0.8532 0.5455 0.6401
+ w25_hESC_f10_lr_base_s2 0.8431 0.5344 0.6187
+ w25_hESC_f10_lr_pf_s2 0.8410 0.5488 0.6555
+ w25_hESC_f10_gbt_nox_s2 0.8506 0.5356 0.6164
+ w25_hESC_f10_gbt_pf_s2 0.8496 0.5398 0.5928
+ w25_hESC_f10_gbt_pfgf_s2 0.8534 0.5473 0.6114
+ w25_hESC_f10_dcsbm_s0 0.8533 0.5326 0.6298
+ w25_hESC_f10_hpf_s0 0.8141 0.4138 0.6441
+ w25_hESC_f10_lsm_s0 0.8451 0.5068 0.5774
+ w25_hESC_f10_maineff_s0 0.8485 0.5240 0.6440
+ w25_hESC_f10_dcsbm_s1 0.8528 0.5334 0.5887
+ w25_hESC_f10_hpf_s1 0.8009 0.3945 0.5890
+ w25_hESC_f10_lsm_s1 0.8519 0.5261 0.5669
+ w25_hESC_f10_maineff_s1 0.8538 0.5377 0.5933
+ w25_hESC_f10_dcsbm_s2 0.8468 0.5191 0.6382
+ w25_hESC_f10_hpf_s2 0.8567 0.5501 0.6418
+ w25_hESC_f10_lsm_s2 0.8546 0.5389 0.6188
+ w25_hESC_f10_maineff_s2 0.8467 0.5188 0.6366
+ w25_hESC_f20_aehead_s0 0.8575 0.5576 0.6587
+ w25_hESC_f20_vaehead_s0 0.8565 0.5569 0.6581
+ w25_hESC_f20_pcahead_s0 0.8090 0.5008 0.6460
+ w25_hESC_f20_randhead_s0 0.8542 0.5445 0.6400
+ w25_hESC_f20_basehead_s0 0.8667 0.5715 0.6855
+ w25_hESC_f20_aehead_s1 0.7405 0.3692 0.5736
+ w25_hESC_f20_vaehead_s1 0.8501 0.5462 0.6362
+ w25_hESC_f20_pcahead_s1 0.8441 0.5531 0.5948
+ w25_hESC_f20_randhead_s1 0.7967 0.4216 0.5945
+ w25_hESC_f20_basehead_s1 0.8556 0.5543 0.6373
+ w25_hESC_f20_aehead_s2 0.8468 0.5598 0.6436
+ w25_hESC_f20_vaehead_s2 0.8458 0.5348 0.5907
+ w25_hESC_f20_pcahead_s2 0.8469 0.5458 0.6148
+ w25_hESC_f20_randhead_s2 0.8146 0.4906 0.6298
+ w25_hESC_f20_basehead_s2 0.8601 0.5640 0.6451
+ w25_hESC_f20_ease_gene_s1 0.6434 0.1957 0.5816
+ w25_hESC_f20_ease_tf_s1 0.6846 0.3505 0.5814
+ w25_hESC_f20_ease_gene_s2 0.6922 0.3516 0.5498
+ w25_hESC_f20_ease_tf_s2 0.6995 0.3751 0.5502
+ w25_hESC_f20_dcsbm_s2 0.8585 0.5553 0.6819
+ w25_hESC_f20_hpf_s2 0.8163 0.4259 0.6628
+ w25_hESC_f20_lsm_s2 0.8594 0.5567 0.6740
+ w25_hESC_f20_maineff_s2 0.8638 0.5668 0.6815
+ w25_hESC_f60_aehead_s0 0.8822 0.6031 0.7322
+ w25_hESC_f60_vaehead_s0 0.8773 0.6018 0.7014
+ w25_hESC_f60_pcahead_s0 0.8798 0.6140 0.7108
+ w25_hESC_f60_randhead_s0 0.8761 0.6023 0.6992
+ w25_hESC_f60_basehead_s0 0.8783 0.6062 0.7086
+ w25_hHEP_f60_lr_base_s0 0.8945 0.8271 0.7832
+ w25_hHEP_f60_lr_pf_s0 0.8987 0.8313 0.7920
+ w25_hHEP_f60_gbt_nox_s0 0.8989 0.8236 0.7442
+ w25_hHEP_f60_gbt_pf_s0 0.9011 0.8307 0.7425
+ w25_hHEP_f60_gbt_pfgf_s0 0.9036 0.8380 0.7837
+ w25_hHEP_f60_dcsbm_s1 0.8889 0.8262 0.7958
+ w25_hHEP_f60_hpf_s1 0.8961 0.8314 0.7786
+ w25_hHEP_f60_lsm_s1 0.8867 0.8216 0.7797
+ w25_hHEP_f60_maineff_s1 0.8898 0.8257 0.7817
+ w25_hHEP_f60_dcsbm_s2 0.8938 0.8242 0.7784
+ w25_hHEP_f60_hpf_s2 0.8936 0.8264 0.7721
+ w25_hHEP_f60_lsm_s2 0.8979 0.8378 0.7856
+ w25_hHEP_f60_maineff_s2 0.8728 0.7973 0.7780
+ w25_hHEP_full_aehead_s0 0.9009 0.8387 0.7686
+ w25_hHEP_full_vaehead_s0 0.8996 0.8386 0.7521
+ w25_hHEP_full_pcahead_s0 0.8997 0.8342 0.7680
+ w25_hHEP_full_randhead_s0 0.8996 0.8318 0.7756
+ w25_hHEP_full_basehead_s0 0.9013 0.8370 0.7809
+ w25_hHEP_full_aehead_s1 0.9002 0.8384 0.7594
+ w25_hHEP_full_vaehead_s1 0.9003 0.8407 0.7689
+ w25_hHEP_full_pcahead_s1 0.8994 0.8328 0.7558
+ w25_hHEP_full_randhead_s1 0.8976 0.8322 0.7628
+ w25_hHEP_full_basehead_s1 0.9011 0.8367 0.7810
+ w25_hHEP_full_aehead_s2 0.9004 0.8375 0.7739
+ w25_hHEP_full_vaehead_s2 0.9001 0.8382 0.7515
+ w25_hHEP_full_pcahead_s2 0.8948 0.8263 0.7891
+ w25_hHEP_full_randhead_s2 0.8998 0.8334 0.7892
+ w25_hHEP_full_basehead_s2 0.8887 0.8247 0.7746
+ w25_hHEP_full_ease_gene_s0 0.8933 0.8174 0.7818
+ w25_hHEP_full_ease_tf_s0 0.8937 0.8182 0.7818
+ w25_hHEP_full_ease_gene_s1 0.8855 0.8077 0.7780
+ w25_hHEP_full_ease_tf_s1 0.8958 0.8236 0.7781
+ w25_hHEP_full_ease_gene_s2 0.8855 0.8077 0.7780
+ w25_hHEP_full_ease_tf_s2 0.8958 0.8236 0.7781
+ w25_hHEP_full_lr_base_s2 0.8971 0.8335 0.7852
+ w25_hHEP_full_lr_pf_s2 0.9012 0.8370 0.7944
+ w25_hHEP_full_gbt_nox_s2 0.9045 0.8401 0.7936
+ w25_hHEP_full_gbt_pf_s2 0.9054 0.8416 0.7978
+ w25_hHEP_full_gbt_pfgf_s2 0.9056 0.8435 0.7930
+ w25_hHEP_full_dcsbm_s1 0.8948 0.8366 0.8007
+ w25_hHEP_full_hpf_s1 0.8999 0.8381 0.7856
+ w25_hHEP_full_lsm_s1 0.8924 0.8316 0.8039
+ w25_hHEP_full_maineff_s1 0.8958 0.8357 0.7871
+ w25_mESC_f40_aehead_s0 0.9251 0.8551 0.7562
+ w25_mESC_f40_vaehead_s0 0.9241 0.8543 0.7700
+ w25_mESC_f40_pcahead_s0 0.9242 0.8554 0.7655
+ w25_mESC_f40_randhead_s0 0.9092 0.8340 0.7459
+ w25_mESC_f40_basehead_s0 0.9224 0.8506 0.7584
+ w25_mESC_f40_aehead_s1 0.9259 0.8570 0.7650
+ w25_mESC_f40_vaehead_s1 0.9240 0.8547 0.7502
+ w25_mESC_f40_pcahead_s1 0.9262 0.8572 0.7622
+ w25_mESC_f40_randhead_s1 0.9125 0.8376 0.7426
+ w25_mESC_f40_basehead_s1 0.9221 0.8499 0.7494
+ w25_mESC_f40_aehead_s2 0.9210 0.8508 0.7460
+ w25_mESC_f40_vaehead_s2 0.9231 0.8545 0.7530
+ w25_mESC_f40_pcahead_s2 0.9244 0.8559 0.7524
+ w25_mESC_f40_randhead_s2 0.8913 0.8013 0.7343
+ w25_mESC_f40_basehead_s2 0.9220 0.8505 0.7446
+ w25_mESC_f40_ease_gene_s0 0.9179 0.8236 0.7520
+ w25_mESC_f40_ease_tf_s0 0.9197 0.8303 0.7519
+ w25_mESC_f40_ease_gene_s1 0.8854 0.7522 0.7507
+ w25_mESC_f40_ease_tf_s1 0.9095 0.8173 0.7497
+ w25_mESC_f40_ease_gene_s2 0.8842 0.7570 0.7325
+ w25_mESC_f40_ease_tf_s2 0.9080 0.8169 0.7318
+ w25_mESC_f40_lr_base_s0 0.9160 0.8446 0.7475
+ w25_mESC_f40_lr_pf_s0 0.9164 0.8440 0.7522
+ w25_mESC_f40_gbt_nox_s0 0.9229 0.8488 0.7607
+ w25_mESC_f40_gbt_pf_s0 0.9243 0.8532 0.7627
+ w25_mESC_f40_gbt_pfgf_s0 0.9250 0.8558 0.7719
+ w25_mESC_f40_lr_base_s1 0.9165 0.8452 0.7469
+ w25_mESC_f40_lr_pf_s1 0.9170 0.8446 0.7519
+ w25_mESC_f40_gbt_nox_s1 0.9240 0.8524 0.7494
+ w25_mESC_f40_gbt_pf_s1 0.9242 0.8535 0.7438
+ w25_mESC_f40_gbt_pfgf_s1 0.9233 0.8521 0.7524
+ w25_mESC_f40_lr_base_s2 0.9151 0.8448 0.7340
+ w25_mESC_f40_lr_pf_s2 0.9157 0.8441 0.7418
+ w25_mESC_f40_gbt_nox_s2 0.9238 0.8529 0.7447
+ w25_mESC_f40_gbt_pf_s2 0.9224 0.8490 0.7465
+ w25_mESC_f40_gbt_pfgf_s2 0.9250 0.8559 0.7597
+ w25_mESC_f40_dcsbm_s0 0.9261 0.8651 0.8157
+ w25_mESC_f40_hpf_s0 0.9241 0.8429 0.7898
+ w25_mESC_f40_lsm_s0 0.9252 0.8616 0.8083
+ w25_mESC_f40_maineff_s0 0.8737 0.7500 0.7654
+ w25_mESC_f40_dcsbm_s1 0.9245 0.8631 0.8011
+ w25_mESC_f40_hpf_s1 0.9246 0.8580 0.7966
+ w25_mESC_f40_lsm_s1 0.9253 0.8624 0.7958
+ w25_mESC_f40_maineff_s1 0.9088 0.8367 0.7588
+ w25_mESC_f40_dcsbm_s2 0.9230 0.8611 0.7927
+ w25_mESC_f40_hpf_s2 0.9221 0.8527 0.7837
+ w25_mESC_f40_lsm_s2 0.9252 0.8628 0.7943
+ w25_mESC_f40_maineff_s2 0.9088 0.8374 0.7542
+ w25_mESC_f60_aehead_s0 0.9286 0.8626 0.7693
+ w25_mESC_f60_vaehead_s0 0.9287 0.8621 0.7823
+ w25_mESC_f60_pcahead_s0 0.9278 0.8615 0.7800
+ w25_mESC_f60_randhead_s0 0.9167 0.8463 0.7511
+ w25_mESC_f60_basehead_s0 0.9243 0.8545 0.7587
+ w25_mESC_f60_aehead_s1 0.9278 0.8630 0.7761
+ w25_mESC_f60_vaehead_s1 0.9284 0.8631 0.7701
+ w25_mESC_f60_pcahead_s1 0.9279 0.8624 0.7703
+ w25_mESC_f60_randhead_s1 0.9232 0.8542 0.7510
+ w25_mESC_f60_basehead_s1 0.9247 0.8560 0.7594
+ w25_mESC_f60_aehead_s2 0.9281 0.8630 0.7695
+ w25_mESC_f60_vaehead_s2 0.9300 0.8666 0.7849
+ w25_mESC_f60_pcahead_s2 0.9283 0.8639 0.7763
+ w25_mESC_f60_randhead_s2 0.9180 0.8512 0.7538
+ w25_mESC_f60_basehead_s2 0.9238 0.8545 0.7653
+ w25_mESC_f60_lr_base_s1 0.9206 0.8531 0.7564
+ w25_mESC_f60_lr_pf_s1 0.9210 0.8525 0.7607
+ w25_mESC_f60_gbt_nox_s1 0.9263 0.8575 0.7605
+ w25_mESC_f60_gbt_pf_s1 0.9263 0.8576 0.7612
+ w25_mESC_f60_gbt_pfgf_s1 0.9271 0.8601 0.7737
+ w25_mESC_f60_lr_base_s2 0.9208 0.8539 0.7625
+ w25_mESC_f60_lr_pf_s2 0.9213 0.8533 0.7659
+ w25_mESC_f60_gbt_nox_s2 0.9257 0.8572 0.7619
+ w25_mESC_f60_gbt_pf_s2 0.9254 0.8563 0.7637
+ w25_mESC_f60_gbt_pfgf_s2 0.9270 0.8604 0.7745
+ w25_mHSC-E_f10_aehead_s0 0.8806 0.9010 0.6325
+ w25_mHSC-E_f10_vaehead_s0 0.8912 0.9104 0.6652
+ w25_mHSC-E_f10_pcahead_s0 0.8893 0.9077 0.6915
+ w25_mHSC-E_f10_randhead_s0 0.8296 0.8526 0.6160
+ w25_mHSC-E_f10_basehead_s0 0.8764 0.8926 0.6267
+ w25_mHSC-E_f10_aehead_s1 0.8878 0.9088 0.6782
+ w25_mHSC-E_f10_vaehead_s1 0.8308 0.8613 0.6436
+ w25_mHSC-E_f10_pcahead_s1 0.7707 0.8002 0.5849
+ w25_mHSC-E_f10_randhead_s1 0.8520 0.8692 0.6117
+ w25_mHSC-E_f10_basehead_s1 0.8722 0.8968 0.6314
+ w25_mHSC-E_f10_aehead_s2 0.8858 0.9101 0.6632
+ w25_mHSC-E_f10_vaehead_s2 0.8797 0.9011 0.6460
+ w25_mHSC-E_f10_pcahead_s2 0.8848 0.9058 0.6505
+ w25_mHSC-E_f10_randhead_s2 0.8766 0.8929 0.6294
+ w25_mHSC-E_f10_basehead_s2 0.8851 0.9005 0.6647
+ w25_mHSC-E_f10_ease_gene_s0 0.7350 0.7771 0.6051
+ w25_mHSC-E_f10_ease_tf_s0 0.7372 0.7801 0.6051
+ w25_mHSC-E_f10_ease_gene_s1 0.7229 0.7581 0.6216
+ w25_mHSC-E_f10_ease_tf_s1 0.7347 0.7762 0.6218
+ w25_mHSC-E_f10_ease_gene_s2 0.6419 0.6199 0.6139
+ w25_mHSC-E_f10_ease_tf_s2 0.6884 0.7476 0.6140
+ w25_mHSC-E_f10_lr_base_s0 0.8857 0.9042 0.6503
+ w25_mHSC-E_f10_lr_pf_s0 0.8863 0.9059 0.6635
+ w25_mHSC-E_f10_gbt_nox_s0 0.8868 0.9051 0.6579
+ w25_mHSC-E_f10_gbt_pf_s0 0.8785 0.8993 0.6379
+ w25_mHSC-E_f10_gbt_pfgf_s0 0.8972 0.9218 0.7395
+ w25_mHSC-E_f10_lr_base_s1 0.8856 0.9061 0.6374
+ w25_mHSC-E_f10_lr_pf_s1 0.8865 0.9070 0.6427
+ w25_mHSC-E_f10_gbt_nox_s1 0.8796 0.9009 0.6435
+ w25_mHSC-E_f10_gbt_pf_s1 0.8866 0.9048 0.6542
+ w25_mHSC-E_f10_gbt_pfgf_s1 0.8793 0.8991 0.6430
+ w25_mHSC-E_f10_lr_base_s2 0.8855 0.9020 0.6591
+ w25_mHSC-E_f10_lr_pf_s2 0.8859 0.9027 0.6754
+ w25_mHSC-E_f10_gbt_nox_s2 0.8863 0.8994 0.6432
+ w25_mHSC-E_f10_gbt_pf_s2 0.8858 0.9007 0.6403
+ w25_mHSC-E_f10_gbt_pfgf_s2 0.8963 0.9176 0.7082
+ w25_mHSC-E_f10_dcsbm_s0 0.8705 0.8813 0.6697
+ w25_mHSC-E_f10_hpf_s0 0.8942 0.9093 0.6772
+ w25_mHSC-E_f10_lsm_s0 0.8696 0.8798 0.6641
+ w25_mHSC-E_f10_maineff_s0 0.8713 0.8826 0.6717
+ w25_mHSC-E_f10_dcsbm_s1 0.8706 0.8819 0.6327
+ w25_mHSC-E_f10_hpf_s1 0.8873 0.9040 0.6478
+ w25_mHSC-E_f10_lsm_s1 0.8806 0.8973 0.6426
+ w25_mHSC-E_f10_maineff_s1 0.8701 0.8815 0.6297
+ w25_mHSC-E_f10_dcsbm_s2 0.8707 0.8808 0.6759
+ w25_mHSC-E_f10_hpf_s2 0.8683 0.8800 0.6768
+ w25_mHSC-E_f10_lsm_s2 0.8808 0.8946 0.6919
+ w25_mHSC-E_f10_maineff_s2 0.8704 0.8807 0.6755
+ w25_mESC_f10_aehead_s0 0.9046 0.8200 0.7077
+ w25_mESC_f10_vaehead_s0 0.9044 0.8186 0.7087
+ w25_mESC_f10_pcahead_s0 0.9059 0.8213 0.7061
+ w25_mESC_f10_randhead_s0 0.8925 0.8053 0.6987
+ w25_mESC_f10_basehead_s0 0.8962 0.8096 0.6451
+ w25_mESC_f10_aehead_s1 0.9057 0.8249 0.7173
+ w25_mESC_f10_vaehead_s1 0.9052 0.8229 0.7191
+ w25_mESC_f10_pcahead_s1 0.8968 0.8131 0.7146
+ w25_mESC_f10_randhead_s1 0.8899 0.8015 0.7020
+ w25_mESC_f10_basehead_s1 0.9033 0.8221 0.7103
+ w25_mESC_f10_aehead_s2 0.9043 0.8174 0.7079
+ w25_mESC_f10_vaehead_s2 0.9037 0.8144 0.7128
+ w25_mESC_f10_pcahead_s2 0.9054 0.8203 0.7115
+ w25_mESC_f10_randhead_s2 0.8930 0.8041 0.6875
+ w25_mESC_f10_basehead_s2 0.8984 0.8126 0.6983
+ w25_mESC_f10_ease_gene_s0 0.8320 0.6986 0.6387
+ w25_mESC_f10_ease_tf_s0 0.8342 0.7048 0.6389
+ w25_mESC_f10_ease_gene_s1 0.8313 0.6904 0.6324
+ w25_mESC_f10_ease_tf_s1 0.8333 0.6958 0.6325
+ w25_mESC_f10_ease_gene_s2 0.7742 0.6132 0.6147
+ w25_mESC_f10_ease_tf_s2 0.7903 0.6582 0.6143
+ w25_mESC_f10_lr_base_s0 0.8880 0.8037 0.7079
+ w25_mESC_f10_lr_pf_s0 0.8889 0.8034 0.7120
+ w25_mESC_f10_gbt_nox_s0 0.9002 0.8160 0.6980
+ w25_mESC_f10_gbt_pf_s0 0.9020 0.8163 0.7004
+ w25_mESC_f10_gbt_pfgf_s0 0.9130 0.8310 0.7177
+ w25_mESC_f10_lr_base_s1 0.8868 0.8007 0.7017
+ w25_mESC_f10_lr_pf_s1 0.8876 0.8001 0.7056
+ w25_mESC_f10_gbt_nox_s1 0.9055 0.8218 0.7082
+ w25_mESC_f10_gbt_pf_s1 0.9063 0.8209 0.7081
+ w25_mESC_f10_gbt_pfgf_s1 0.9137 0.8334 0.7218
+ w25_mESC_f10_lr_base_s2 0.8875 0.7997 0.7095
+ w25_mESC_f10_lr_pf_s2 0.8881 0.7993 0.7128
+ w25_mESC_f10_gbt_nox_s2 0.9030 0.8165 0.6973
+ w25_mESC_f10_gbt_pf_s2 0.9022 0.8148 0.6972
+ w25_mESC_f10_gbt_pfgf_s2 0.9128 0.8296 0.7140
+ w25_mESC_f10_dcsbm_s0 0.8928 0.7989 0.7114
+ w25_mESC_f10_hpf_s0 0.8857 0.7592 0.7065
+ w25_mESC_f10_lsm_s0 0.8972 0.8119 0.7137
+ w25_mESC_f10_maineff_s0 0.8666 0.7203 0.7141
+ w25_mESC_f10_dcsbm_s1 0.8921 0.7959 0.7114
+ w25_mESC_f10_hpf_s1 0.8931 0.7760 0.7189
+ w25_mESC_f10_lsm_s1 0.8983 0.8100 0.7248
+ w25_mESC_f10_maineff_s1 0.8924 0.7990 0.7202
+ w25_mESC_f10_dcsbm_s2 0.8889 0.7963 0.7280
+ w25_mESC_f10_hpf_s2 0.8963 0.7882 0.7189
+ w25_mESC_f10_lsm_s2 0.8967 0.8114 0.7158
+ w25_mESC_f10_maineff_s2 0.8808 0.7745 0.7214
+ w25_mESC_f20_aehead_s0 0.9158 0.8400 0.7242
+ w25_mESC_f20_vaehead_s0 0.9158 0.8399 0.7352
+ w25_mESC_f20_pcahead_s0 0.9156 0.8393 0.7272
+ w25_mESC_f20_randhead_s0 0.9070 0.8245 0.6916
+ w25_mESC_f20_basehead_s0 0.9136 0.8371 0.7200
+ w25_mESC_f20_aehead_s1 0.9162 0.8420 0.7379
+ w25_mESC_f20_vaehead_s1 0.9156 0.8404 0.7302
+ w25_mESC_f20_pcahead_s1 0.9134 0.8382 0.7304
+ w25_mESC_f20_randhead_s1 0.9118 0.8336 0.7142
+ w25_mESC_f20_basehead_s1 0.9147 0.8389 0.7316
+ w25_mESC_f20_aehead_s2 0.9183 0.8420 0.7411
+ w25_mESC_f20_vaehead_s2 0.9181 0.8428 0.7431
+ w25_mESC_f20_pcahead_s2 0.9169 0.8428 0.7328
+ w25_mESC_f20_randhead_s2 0.9116 0.8324 0.7110
+ w25_mESC_f20_basehead_s2 0.9136 0.8342 0.7036
+ w25_mESC_f20_ease_gene_s0 0.8948 0.7825 0.7003
+ w25_mESC_f20_ease_tf_s0 0.8943 0.7827 0.7011
+ w25_mESC_f20_ease_gene_s1 0.8905 0.7727 0.6875
+ w25_mESC_f20_ease_tf_s1 0.8933 0.7804 0.6874
+ w25_mESC_f20_ease_gene_s2 0.8961 0.7849 0.6980
+ w25_mESC_f20_ease_tf_s2 0.8964 0.7858 0.6980
+ w25_mESC_f20_lr_base_s0 0.9016 0.8260 0.7175
+ w25_mESC_f20_lr_pf_s0 0.9022 0.8256 0.7240
+ w25_mESC_f20_gbt_nox_s0 0.9168 0.8402 0.7296
+ w25_mESC_f20_gbt_pf_s0 0.9171 0.8408 0.7288
+ w25_mESC_f20_gbt_pfgf_s0 0.9179 0.8423 0.7390
+ w25_mESC_f20_lr_base_s1 0.9016 0.8258 0.7127
+ w25_mESC_f20_lr_pf_s1 0.9022 0.8252 0.7194
+ w25_mESC_f20_gbt_nox_s1 0.9172 0.8403 0.7174
+ w25_mESC_f20_gbt_pf_s1 0.9175 0.8409 0.7207
+ w25_mESC_f20_gbt_pfgf_s1 0.9197 0.8457 0.7365
+ w25_mESC_f20_lr_base_s2 0.9032 0.8276 0.7333
+ w25_mESC_f20_lr_pf_s2 0.9037 0.8267 0.7362
+ w25_mESC_f20_gbt_nox_s2 0.9186 0.8413 0.7352
+ w25_mESC_f20_gbt_pf_s2 0.9187 0.8426 0.7414
+ w25_mESC_f20_gbt_pfgf_s2 0.9210 0.8468 0.7399
+ w25_mESC_f20_dcsbm_s0 0.9078 0.8348 0.7636
+ w25_mESC_f20_hpf_s0 0.8966 0.7598 0.7254
+ w25_mESC_f20_lsm_s0 0.9105 0.8370 0.7535
+ w25_mESC_f20_maineff_s0 0.9033 0.8244 0.7437
+ w25_mESC_f20_dcsbm_s1 0.9054 0.8306 0.7532
+ w25_mESC_f20_hpf_s1 0.8971 0.7626 0.7415
+ w25_mESC_f20_lsm_s1 0.8983 0.8171 0.7447
+ w25_mESC_f20_maineff_s1 0.9020 0.8230 0.7456
+ w25_mESC_f20_dcsbm_s2 0.9064 0.8339 0.7577
+ w25_mESC_f20_hpf_s2 0.9133 0.8161 0.7548
+ w25_mESC_f20_lsm_s2 0.9122 0.8406 0.7618
+ w25_mESC_f20_maineff_s2 0.8905 0.8006 0.7449
+
+2026-12-18 W25 summary, all 240 jobs done (analysis/out/w25_report.txt has AUROC/AUPRC and the comparison with mlppf too). Within-TF test AUROC, mean over 3 seeds (n); full = 0.743 of labelled pairs; sc, herogfpf, mlppf are the W24 arms. Differences: paired two-sided Wilcoxon over TFs, per-TF AUROC averaged over seeds.
+######## within
+== hESC
+arm                full         f60         f40         f20         f10
+sc            0.684 (3)   0.699 (3)   0.638 (3)   0.621 (3)   0.583 (3)
+herogfpf      0.760 (3)   0.744 (3)   0.722 (3)   0.669 (3)   0.621 (3)
+mlppf         0.738 (3)   0.732 (3)   0.713 (3)   0.673 (3)   0.628 (3)
+dcsbm         0.729 (3)   0.721 (3)   0.692 (3)   0.672 (3)   0.619 (3)
+hpf           0.714 (3)   0.709 (3)   0.710 (3)   0.671 (3)   0.625 (3)
+lsm           0.735 (3)   0.735 (3)   0.717 (3)   0.654 (3)   0.588 (3)
+maineff       0.718 (3)   0.714 (3)   0.701 (3)   0.670 (3)   0.625 (3)
+lr_base       0.715 (3)   0.707 (3)   0.697 (3)   0.661 (3)   0.616 (3)
+lr_pf         0.730 (3)   0.727 (3)   0.719 (3)   0.689 (3)   0.657 (3)
+gbt_nox       0.721 (3)   0.720 (3)   0.684 (3)   0.663 (3)   0.630 (3)
+gbt_pf        0.712 (3)   0.719 (3)   0.704 (3)   0.655 (3)   0.616 (3)
+gbt_pfgf      0.722 (3)   0.718 (3)   0.707 (3)   0.678 (3)   0.633 (3)
+ease_gene     0.675 (3)   0.672 (3)   0.626 (3)   0.575 (3)   0.513 (3)
+ease_tf       0.675 (3)   0.673 (3)   0.626 (3)   0.575 (3)   0.516 (3)
+aehead        0.721 (3)   0.714 (3)   0.671 (3)   0.625 (3)   0.604 (3)
+vaehead       0.701 (3)   0.698 (3)   0.687 (3)   0.628 (3)   0.593 (3)
+pcahead       0.708 (3)   0.702 (3)   0.675 (3)   0.619 (3)   0.588 (3)
+randhead      0.701 (3)   0.695 (3)   0.669 (3)   0.621 (3)   0.571 (3)
+basehead      0.717 (3)   0.710 (3)   0.701 (3)   0.656 (3)   0.545 (3)
+
+== hHEP
+arm                full         f60         f40         f20         f10
+sc            0.787 (3)   0.783 (3)   0.771 (3)   0.717 (3)   0.654 (3)
+herogfpf      0.782 (3)   0.775 (3)   0.762 (3)   0.734 (3)   0.704 (3)
+mlppf         0.783 (3)   0.778 (3)   0.761 (3)   0.733 (3)   0.711 (3)
+dcsbm         0.801 (3)   0.785 (3)   0.761 (3)   0.735 (3)   0.685 (3)
+hpf           0.783 (3)   0.772 (3)   0.768 (3)   0.740 (3)   0.686 (3)
+lsm           0.801 (3)   0.788 (3)   0.768 (3)   0.744 (3)   0.687 (3)
+maineff       0.788 (3)   0.782 (3)   0.771 (3)   0.745 (3)   0.698 (3)
+lr_base       0.785 (3)   0.778 (3)   0.764 (3)   0.734 (3)   0.684 (3)
+lr_pf         0.794 (3)   0.787 (3)   0.772 (3)   0.744 (3)   0.697 (3)
+gbt_nox       0.796 (3)   0.772 (3)   0.760 (3)   0.712 (3)   0.656 (3)
+gbt_pf        0.801 (3)   0.775 (3)   0.753 (3)   0.705 (3)   0.672 (3)
+gbt_pfgf      0.792 (3)   0.772 (3)   0.764 (3)   0.727 (3)   0.697 (3)
+ease_gene     0.779 (3)   0.758 (3)   0.726 (3)   0.702 (3)   0.598 (3)
+ease_tf       0.779 (3)   0.762 (3)   0.725 (3)   0.702 (3)   0.599 (3)
+aehead        0.767 (3)   0.770 (3)   0.756 (3)   0.730 (3)   0.690 (3)
+vaehead       0.758 (3)   0.773 (3)   0.754 (3)   0.726 (3)   0.682 (3)
+pcahead       0.771 (3)   0.769 (3)   0.761 (3)   0.737 (3)   0.693 (3)
+randhead      0.776 (3)   0.776 (3)   0.761 (3)   0.715 (3)   0.660 (3)
+basehead      0.779 (3)   0.777 (3)   0.760 (3)   0.727 (3)   0.681 (3)
+
+== mESC
+arm                full         f60         f40         f20         f10
+sc            0.766 (3)   0.763 (3)   0.756 (3)   0.739 (3)   0.700 (3)
+herogfpf      0.832 (3)   0.818 (3)   0.800 (3)   0.773 (3)   0.735 (3)
+mlppf         0.814 (3)   0.809 (3)   0.798 (3)   0.771 (3)   0.741 (3)
+dcsbm         0.833 (3)   0.822 (3)   0.803 (3)   0.758 (3)   0.717 (3)
+hpf           0.821 (3)   0.807 (3)   0.790 (3)   0.741 (3)   0.715 (3)
+lsm           0.823 (3)   0.818 (3)   0.799 (3)   0.753 (3)   0.718 (3)
+maineff       0.767 (3)   0.765 (3)   0.759 (3)   0.745 (3)   0.719 (3)
+lr_base       0.763 (3)   0.759 (3)   0.743 (3)   0.721 (3)   0.706 (3)
+lr_pf         0.767 (3)   0.762 (3)   0.749 (3)   0.727 (3)   0.710 (3)
+gbt_nox       0.767 (3)   0.761 (3)   0.752 (3)   0.727 (3)   0.701 (3)
+gbt_pf        0.770 (3)   0.763 (3)   0.751 (3)   0.730 (3)   0.702 (3)
+gbt_pfgf      0.781 (3)   0.773 (3)   0.761 (3)   0.738 (3)   0.718 (3)
+ease_gene     0.805 (3)   0.782 (3)   0.745 (3)   0.695 (3)   0.629 (3)
+ease_tf       0.804 (3)   0.781 (3)   0.744 (3)   0.696 (3)   0.629 (3)
+aehead        0.778 (3)   0.772 (3)   0.756 (3)   0.734 (3)   0.711 (3)
+vaehead       0.783 (3)   0.779 (3)   0.758 (3)   0.736 (3)   0.714 (3)
+pcahead       0.786 (3)   0.776 (3)   0.760 (3)   0.730 (3)   0.711 (3)
+randhead      0.754 (3)   0.752 (3)   0.741 (3)   0.706 (3)   0.696 (3)
+basehead      0.761 (3)   0.761 (3)   0.751 (3)   0.718 (3)   0.685 (3)
+
+== mHSC-E
+arm                full         f60         f40         f20         f10
+sc            0.721 (3)   0.712 (3)   0.698 (3)   0.640 (3)   0.634 (3)
+herogfpf      0.783 (3)   0.772 (3)   0.734 (3)   0.706 (3)   0.690 (3)
+mlppf         0.748 (3)   0.737 (3)   0.725 (3)   0.693 (3)   0.689 (3)
+dcsbm         0.746 (3)   0.736 (3)   0.702 (3)   0.671 (3)   0.659 (3)
+hpf           0.726 (3)   0.726 (3)   0.708 (3)   0.668 (3)   0.667 (3)
+lsm           0.746 (3)   0.738 (3)   0.721 (3)   0.688 (3)   0.666 (3)
+maineff       0.731 (3)   0.725 (3)   0.713 (3)   0.684 (3)   0.659 (3)
+lr_base       0.720 (3)   0.709 (3)   0.700 (3)   0.673 (3)   0.649 (3)
+lr_pf         0.727 (3)   0.716 (3)   0.708 (3)   0.682 (3)   0.661 (3)
+gbt_nox       0.764 (3)   0.752 (3)   0.749 (3)   0.693 (3)   0.648 (3)
+gbt_pf        0.755 (3)   0.762 (3)   0.746 (3)   0.708 (3)   0.644 (3)
+gbt_pfgf      0.787 (3)   0.774 (3)   0.761 (3)   0.742 (3)   0.697 (3)
+ease_gene     0.726 (3)   0.710 (3)   0.681 (3)   0.677 (3)   0.614 (3)
+ease_tf       0.726 (3)   0.710 (3)   0.681 (3)   0.665 (3)   0.614 (3)
+aehead        0.734 (3)   0.727 (3)   0.725 (3)   0.697 (3)   0.658 (3)
+vaehead       0.736 (3)   0.727 (3)   0.709 (3)   0.688 (3)   0.652 (3)
+pcahead       0.739 (3)   0.733 (3)   0.718 (3)   0.693 (3)   0.642 (3)
+randhead      0.718 (3)   0.709 (3)   0.703 (3)   0.669 (3)   0.619 (3)
+basehead      0.718 (3)   0.706 (3)   0.697 (3)   0.684 (3)   0.641 (3)
+
+######## inside the simple models (within-TF AUROC difference)
+hESC   gbt_pf - gbt_nox (Pearson/Spearman)           -0.009      -0.001      +0.020      -0.008      -0.014
+hESC   gbt_pfgf - gbt_pf (Geneformer)                +0.010      -0.001      +0.004      +0.023      +0.017
+hESC   lr_pf - lr_base (expr+motif)                  +0.015      +0.020      +0.022      +0.028      +0.041
+hESC   aehead - randhead (AE embedding)              +0.020      +0.019      +0.002      +0.004      +0.034
+hESC   vaehead - randhead                            +0.000      +0.003      +0.018      +0.007      +0.023
+hESC   pcahead - randhead                            +0.007      +0.007      +0.005      -0.003      +0.018
+hESC   aehead - basehead (embedding added)           +0.003      +0.004      -0.030      -0.031      +0.059
+hHEP   gbt_pf - gbt_nox (Pearson/Spearman)           +0.005      +0.003      -0.008      -0.007      +0.016
+hHEP   gbt_pfgf - gbt_pf (Geneformer)                -0.009      -0.003      +0.011      +0.022      +0.025
+hHEP   lr_pf - lr_base (expr+motif)                  +0.009      +0.009      +0.008      +0.010      +0.013
+hHEP   aehead - randhead (AE embedding)              -0.009      -0.006      -0.006      +0.015      +0.031
+hHEP   vaehead - randhead                            -0.018      -0.004      -0.007      +0.010      +0.023
+hHEP   pcahead - randhead                            -0.005      -0.008      +0.000      +0.022      +0.033
+hHEP   aehead - basehead (embedding added)           -0.012      -0.007      -0.004      +0.003      +0.009
+mESC   gbt_pf - gbt_nox (Pearson/Spearman)           +0.003      +0.001      -0.001      +0.003      +0.001
+mESC   gbt_pfgf - gbt_pf (Geneformer)                +0.011      +0.011      +0.010      +0.008      +0.016
+mESC   lr_pf - lr_base (expr+motif)                  +0.004      +0.004      +0.006      +0.005      +0.004
+mESC   aehead - randhead (AE embedding)              +0.025      +0.020      +0.015      +0.029      +0.015
+mESC   vaehead - randhead                            +0.030      +0.027      +0.017      +0.031      +0.017
+mESC   pcahead - randhead                            +0.032      +0.024      +0.019      +0.025      +0.015
+mESC   aehead - basehead (embedding added)           +0.017      +0.011      +0.005      +0.016      +0.026
+mHSC-E gbt_pf - gbt_nox (Pearson/Spearman)           -0.009      +0.010      -0.003      +0.015      -0.004
+mHSC-E gbt_pfgf - gbt_pf (Geneformer)                +0.032      +0.013      +0.015      +0.034      +0.053
+mHSC-E lr_pf - lr_base (expr+motif)                  +0.007      +0.007      +0.008      +0.009      +0.012
+mHSC-E aehead - randhead (AE embedding)              +0.015      +0.018      +0.022      +0.028      +0.039
+mHSC-E vaehead - randhead                            +0.017      +0.018      +0.006      +0.019      +0.033
+mHSC-E pcahead - randhead                            +0.020      +0.024      +0.015      +0.024      +0.023
+mHSC-E aehead - basehead (embedding added)           +0.015      +0.021      +0.027      +0.013      +0.017
+
+######## W25 arms vs sc: paired Wilcoxon over TFs, within-TF AUROC difference (p)
+== hESC
+dcsbm         +0.045 (0.0004)    +0.022 (0.071)    +0.053 (0.014)  +0.051 (0.00088)    +0.036 (0.015)
+hpf             +0.030 (0.49)     +0.010 (0.62)  +0.072 (0.00095)   +0.050 (0.0031)  +0.042 (0.00076)
+lsm          +0.051 (3.4e-05)   +0.036 (0.0029)  +0.078 (0.00012)    +0.033 (0.068)     +0.004 (0.89)
+maineff       +0.035 (0.0049)    +0.015 (0.086)  +0.063 (0.00044)   +0.049 (0.0016)   +0.041 (0.0017)
+lr_base        +0.031 (0.012)     +0.008 (0.57)   +0.058 (0.0026)    +0.040 (0.032)    +0.033 (0.014)
+lr_pf          +0.046 (0.004)     +0.028 (0.11)   +0.080 (0.0004)  +0.068 (0.00095)  +0.074 (0.00011)
+gbt_nox        +0.037 (0.014)     +0.021 (0.33)    +0.045 (0.024)     +0.042 (0.02)   +0.046 (0.0083)
+gbt_pf         +0.028 (0.055)     +0.021 (0.25)    +0.065 (0.004)    +0.034 (0.071)     +0.032 (0.08)
+gbt_pfgf      +0.038 (0.0078)     +0.019 (0.29)   +0.069 (0.0014)   +0.057 (0.0021)   +0.049 (0.0066)
+ease_gene       -0.009 (0.51)     -0.026 (0.26)      -0.012 (0.6)    -0.046 (0.039)   -0.070 (0.0014)
+ease_tf         -0.009 (0.51)     -0.026 (0.27)     -0.012 (0.57)    -0.046 (0.037)   -0.068 (0.0018)
+aehead         +0.037 (0.055)     +0.015 (0.41)     +0.033 (0.28)        +0.004 (1)     +0.021 (0.21)
+vaehead         +0.017 (0.43)     -0.000 (0.65)    +0.049 (0.031)     +0.007 (0.94)     +0.010 (0.49)
+pcahead         +0.024 (0.21)     +0.003 (0.68)     +0.036 (0.11)     -0.002 (0.63)     +0.005 (0.93)
+randhead        +0.017 (0.35)     -0.004 (0.17)     +0.031 (0.14)      +0.000 (0.5)     -0.013 (0.37)
+basehead      +0.033 (0.0083)     +0.011 (0.25)    +0.063 (0.004)    +0.035 (0.048)    -0.038 (0.032)
+
+== hHEP
+dcsbm           +0.014 (0.15)     +0.002 (0.42)     -0.009 (0.11)    +0.018 (0.077)   +0.031 (0.0037)
+hpf             -0.004 (0.61)   -0.011 (0.0087)     -0.002 (0.78)     +0.023 (0.04)  +0.032 (0.00095)
+lsm            +0.014 (0.002)    +0.006 (0.088)     -0.002 (0.86)    +0.026 (0.015)  +0.033 (0.00034)
+maineff         +0.001 (0.84)     -0.000 (0.42)     +0.000 (0.94)   +0.028 (0.0037)  +0.044 (1.4e-05)
+lr_base        -0.002 (0.029)   -0.004 (0.0058)    -0.007 (0.012)      +0.016 (0.1)   +0.029 (0.0043)
+lr_pf           +0.007 (0.39)     +0.005 (0.67)     +0.002 (0.97)   +0.026 (0.0093)  +0.043 (8.9e-05)
+gbt_nox            +0.009 (1)     -0.011 (0.15)     -0.010 (0.21)     -0.005 (0.58)     +0.002 (0.79)
+gbt_pf          +0.014 (0.33)     -0.007 (0.97)     -0.018 (0.43)     -0.012 (0.66)    +0.018 (0.092)
+gbt_pfgf        +0.005 (0.84)     -0.010 (0.73)      -0.007 (0.7)    +0.010 (0.077)  +0.043 (0.00023)
+ease_gene       -0.008 (0.19)    -0.025 (0.003)  -0.045 (6.3e-05)    -0.015 (0.055)  -0.056 (0.00028)
+ease_tf         -0.008 (0.19)   -0.021 (0.0047)  -0.045 (6.3e-05)    -0.015 (0.052)  -0.056 (0.00028)
+aehead          -0.020 (0.04)    -0.012 (0.033)    -0.015 (0.084)     +0.013 (0.23)  +0.036 (1.1e-05)
+vaehead        -0.029 (0.002)   -0.010 (0.0099)    -0.017 (0.038)     +0.008 (0.86)  +0.028 (0.00038)
+pcahead         -0.016 (0.11)     -0.014 (0.11)    -0.009 (0.068)    +0.020 (0.015)  +0.038 (8.9e-05)
+randhead     -0.011 (0.00026)   -0.006 (0.0024)  -0.009 (0.00017)     -0.002 (0.57)     +0.005 (0.79)
+basehead      -0.008 (0.0087)   -0.006 (0.0035)   -0.011 (0.0055)     +0.010 (0.31)   +0.027 (0.0058)
+
+== mESC
+dcsbm          +0.067 (1e-11)  +0.059 (1.9e-10)  +0.048 (1.4e-09)    +0.020 (0.045)    +0.017 (0.045)
+hpf          +0.056 (1.2e-08)  +0.045 (0.00011)  +0.035 (2.9e-06)     +0.002 (0.22)    +0.015 (0.053)
+lsm          +0.057 (4.1e-11)  +0.055 (1.3e-11)    +0.044 (5e-11)   +0.015 (0.0038)  +0.018 (0.00086)
+maineff         +0.001 (0.48)     +0.002 (0.99)      +0.004 (0.2)     +0.006 (0.17)   +0.019 (0.0018)
+lr_base        -0.003 (0.061)   -0.004 (0.0044)  -0.013 (7.7e-05)  -0.017 (1.1e-05)     +0.007 (0.33)
+lr_pf           +0.001 (0.76)     -0.000 (0.16)    -0.007 (0.012)  -0.012 (0.00075)      +0.010 (0.1)
+gbt_nox         +0.001 (0.91)     -0.001 (0.08)     -0.004 (0.22)    -0.011 (0.046)     +0.001 (0.63)
+gbt_pf          +0.004 (0.41)     -0.000 (0.42)     -0.005 (0.14)     -0.008 (0.11)     +0.002 (0.75)
+gbt_pfgf       +0.015 (0.041)     +0.011 (0.35)     +0.006 (0.76)     -0.000 (0.92)  +0.018 (0.00087)
+ease_gene    +0.039 (0.00067)     +0.019 (0.16)   -0.010 (0.0035)  -0.043 (7.6e-09)  -0.071 (6.6e-10)
+ease_tf       +0.038 (0.0011)     +0.018 (0.18)   -0.011 (0.0029)  -0.043 (1.3e-08)  -0.071 (6.4e-10)
+aehead          +0.012 (0.19)     +0.009 (0.55)     +0.000 (0.95)     -0.004 (0.27)     +0.011 (0.14)
+vaehead         +0.018 (0.14)     +0.016 (0.12)      +0.002 (0.6)     -0.002 (0.28)      +0.014 (0.3)
+pcahead        +0.020 (0.049)     +0.013 (0.28)     +0.005 (0.91)    -0.008 (0.041)     +0.011 (0.12)
+randhead     -0.012 (3.3e-05)  -0.011 (0.00012)  -0.015 (2.7e-06)    -0.033 (1e-07)     -0.004 (0.14)
+basehead        -0.005 (0.49)    -0.002 (0.049)     -0.005 (0.04)  -0.020 (1.7e-05)    -0.015 (0.053)
+
+== mHSC-E
+dcsbm          +0.025 (0.017)   +0.024 (0.0041)     +0.003 (0.39)    +0.031 (0.011)     +0.025 (0.13)
+hpf             +0.006 (0.48)    +0.015 (0.065)     +0.009 (0.55)    +0.028 (0.037)    +0.033 (0.026)
+lsm          +0.026 (2.1e-05)  +0.027 (4.1e-05)   +0.023 (0.0092)  +0.049 (0.00067)    +0.032 (0.035)
+maineff        +0.011 (0.041)    +0.013 (0.046)     +0.014 (0.11)  +0.044 (0.00089)     +0.025 (0.16)
+lr_base         -0.000 (0.78)     -0.003 (0.77)      +0.002 (0.7)     +0.033 (0.02)     +0.015 (0.59)
+lr_pf           +0.007 (0.34)     +0.004 (0.92)     +0.010 (0.93)    +0.042 (0.002)     +0.026 (0.13)
+gbt_nox        +0.043 (0.048)     +0.040 (0.28)     +0.051 (0.16)  +0.054 (0.00033)     +0.014 (0.48)
+gbt_pf         +0.035 (0.088)     +0.050 (0.13)     +0.048 (0.14)  +0.069 (2.8e-05)     +0.010 (0.54)
+gbt_pfgf     +0.067 (3.4e-06)  +0.063 (2.4e-06)  +0.063 (8.8e-06)  +0.103 (1.9e-08)  +0.063 (4.7e-05)
+ease_gene       +0.006 (0.42)     -0.001 (0.14)    -0.017 (0.031)     +0.038 (0.93)    -0.021 (0.084)
+ease_tf         +0.006 (0.39)     -0.001 (0.13)    -0.017 (0.027)     +0.025 (0.37)    -0.020 (0.088)
+aehead          +0.013 (0.64)     +0.016 (0.52)     +0.026 (0.26)  +0.057 (3.6e-05)   +0.024 (0.0052)
+vaehead         +0.015 (0.37)     +0.016 (0.39)     +0.010 (0.24)  +0.048 (0.00017)    +0.017 (0.066)
+pcahead         +0.018 (0.14)     +0.022 (0.26)     +0.019 (0.11)  +0.053 (4.7e-05)     +0.008 (0.98)
+randhead        -0.002 (0.88)     -0.003 (0.36)     +0.005 (0.48)    +0.029 (0.022)     -0.015 (0.16)
+basehead        -0.002 (0.83)     -0.005 (0.85)     -0.001 (0.36)   +0.044 (0.0011)     +0.007 (0.93)
+
+######## W25 arms vs herogfpf: paired Wilcoxon over TFs, within-TF AUROC difference (p)
+== hESC
+dcsbm         -0.031 (0.0099)    -0.023 (0.031)   -0.030 (0.0088)     +0.002 (0.48)     -0.002 (0.65)
+hpf          -0.046 (8.6e-05)   -0.035 (0.0031)     -0.011 (0.44)     +0.001 (0.99)     +0.004 (0.96)
+lsm            -0.025 (0.018)     -0.009 (0.62)      -0.005 (0.9)      -0.016 (0.3)    -0.033 (0.023)
+maineff       -0.042 (0.0029)     -0.030 (0.11)     -0.020 (0.12)     +0.001 (0.65)        +0.004 (1)
+lr_base        -0.046 (0.002)     -0.037 (0.01)    -0.025 (0.032)     -0.008 (0.55)     -0.005 (0.41)
+lr_pf         -0.030 (0.0093)     -0.017 (0.06)     -0.003 (0.75)     +0.020 (0.38)     +0.036 (0.16)
+gbt_nox       -0.039 (0.0046)    -0.024 (0.019)   -0.038 (0.0098)     -0.006 (0.65)     +0.009 (0.82)
+gbt_pf        -0.049 (0.0019)    -0.024 (0.015)     -0.018 (0.21)     -0.014 (0.19)     -0.005 (0.52)
+gbt_pfgf      -0.039 (0.0093)      -0.026 (0.1)     -0.015 (0.94)     +0.009 (0.66)     +0.012 (0.79)
+ease_gene    -0.085 (5.6e-05)  -0.071 (0.00012)  -0.095 (5.6e-06)  -0.095 (9.1e-06)  -0.108 (0.00012)
+ease_tf      -0.085 (6.2e-05)  -0.071 (0.00012)    -0.096 (5e-06)    -0.095 (1e-05)  -0.105 (0.00012)
+aehead       -0.040 (5.1e-05)   -0.030 (0.0078)    -0.050 (1e-05)   -0.044 (0.0016)    -0.016 (0.048)
+vaehead      -0.059 (1.2e-07)  -0.046 (1.4e-05)  -0.034 (6.2e-05)    -0.041 (0.004)    -0.028 (0.012)
+pcahead      -0.053 (2.8e-05)  -0.042 (1.3e-05)  -0.047 (3.4e-05)   -0.051 (0.0012)   -0.033 (0.0049)
+randhead     -0.059 (1.2e-06)    -0.049 (1e-05)    -0.053 (1e-08)  -0.048 (0.00076)   -0.050 (0.0035)
+basehead      -0.043 (0.0042)    -0.034 (0.032)    -0.020 (0.037)     -0.013 (0.33)  -0.076 (0.00011)
+
+== hHEP
+dcsbm           +0.019 (0.81)     +0.010 (0.76)      -0.000 (0.1)    +0.001 (0.084)   -0.019 (0.0076)
+hpf             +0.001 (0.12)     -0.003 (0.07)     +0.007 (0.48)     +0.006 (0.21)   -0.018 (0.0081)
+lsm             +0.019 (0.07)     +0.013 (0.54)     +0.007 (0.61)     +0.009 (0.94)   -0.017 (0.0071)
+maineff         +0.006 (0.27)     +0.007 (0.36)      +0.009 (0.6)        +0.010 (1)    -0.006 (0.084)
+lr_base         +0.003 (0.05)    +0.003 (0.055)    +0.002 (0.038)    -0.001 (0.011)   -0.020 (0.0087)
+lr_pf            +0.012 (0.9)     +0.012 (0.81)     +0.011 (0.58)      +0.009 (0.4)      -0.007 (0.1)
+gbt_nox          +0.014 (0.4)    -0.003 (0.061)    -0.001 (0.067)  -0.022 (0.00087)  -0.048 (0.00023)
+gbt_pf          +0.019 (0.95)     +0.000 (0.66)    -0.009 (0.067)   -0.029 (0.0011)   -0.032 (0.0066)
+gbt_pfgf        +0.010 (0.79)     -0.003 (0.66)     +0.002 (0.11)     -0.008 (0.19)     -0.007 (0.18)
+ease_gene      -0.003 (0.061)    -0.017 (0.033)    -0.036 (0.001)    -0.032 (0.002)    -0.106 (2e-06)
+ease_tf        -0.003 (0.064)    -0.013 (0.024)    -0.036 (0.001)    -0.032 (0.002)    -0.106 (2e-06)
+aehead         -0.015 (0.014)   -0.005 (0.0054)     -0.006 (0.05)     -0.004 (0.11)   -0.014 (0.0066)
+vaehead      -0.024 (0.00026)     -0.002 (0.05)    -0.008 (0.026)    -0.009 (0.031)   -0.022 (0.0024)
+pcahead       -0.011 (0.0062)      -0.006 (0.1)     -0.000 (0.08)    +0.003 (0.058)   -0.012 (0.0071)
+randhead       -0.006 (0.012)    +0.001 (0.028)    -0.001 (0.017)    -0.019 (0.002)  -0.045 (0.00026)
+basehead       -0.003 (0.014)    +0.002 (0.043)    -0.002 (0.022)     -0.007 (0.02)   -0.023 (0.0058)
+
+== mESC
+dcsbm            +0.001 (0.3)     +0.004 (0.17)     +0.004 (0.31)   -0.015 (0.0067)  -0.018 (6.3e-05)
+hpf            -0.011 (0.075)    -0.011 (0.054)     -0.010 (0.18)  -0.032 (1.5e-08)  -0.020 (4.7e-06)
+lsm             -0.009 (0.58)     -0.000 (0.28)     -0.000 (0.48)   -0.019 (0.0072)  -0.017 (0.00067)
+maineff      -0.065 (3.6e-09)  -0.053 (1.8e-07)  -0.040 (0.00011)   -0.028 (0.0012)   -0.017 (0.0013)
+lr_base        -0.069 (5e-09)  -0.059 (8.3e-09)    -0.057 (2e-10)    -0.052 (1e-10)    -0.029 (6e-08)
+lr_pf        -0.065 (8.7e-08)  -0.056 (2.1e-07)  -0.051 (5.3e-08)  -0.046 (5.9e-09)  -0.025 (4.2e-07)
+gbt_nox      -0.065 (4.1e-08)  -0.057 (2.7e-07)  -0.048 (1.4e-06)  -0.045 (4.8e-08)  -0.034 (1.2e-07)
+gbt_pf       -0.062 (8.3e-09)  -0.055 (1.1e-07)  -0.049 (3.7e-07)    -0.042 (5e-08)  -0.033 (2.4e-09)
+gbt_pfgf     -0.051 (2.2e-09)  -0.045 (2.1e-09)  -0.038 (1.2e-06)  -0.034 (8.6e-05)   -0.017 (0.0072)
+ease_gene     -0.027 (0.0039)  -0.036 (1.7e-06)    -0.055 (7e-13)  -0.078 (4.9e-14)  -0.107 (1.2e-13)
+ease_tf       -0.028 (0.0029)  -0.037 (1.5e-06)  -0.055 (5.4e-13)  -0.077 (4.8e-14)  -0.107 (1.2e-13)
+aehead       -0.054 (3.1e-11)  -0.046 (1.4e-11)  -0.044 (4.7e-11)  -0.038 (5.5e-11)  -0.024 (3.5e-06)
+vaehead      -0.048 (4.8e-12)  -0.039 (4.6e-10)  -0.042 (1.9e-12)  -0.037 (4.2e-11)  -0.022 (1.1e-05)
+pcahead      -0.046 (6.5e-11)  -0.042 (1.5e-10)  -0.040 (2.5e-09)  -0.043 (4.8e-12)    -0.025 (8e-07)
+randhead     -0.078 (1.6e-12)  -0.066 (4.1e-12)  -0.059 (1.1e-10)  -0.067 (8.1e-14)    -0.039 (8e-11)
+basehead     -0.071 (2.1e-09)  -0.057 (5.8e-08)  -0.049 (3.8e-07)  -0.054 (1.8e-11)  -0.051 (6.3e-11)
+
+== mHSC-E
+dcsbm          -0.037 (0.018)    -0.037 (0.076)    -0.033 (0.006)    -0.035 (0.003)   -0.031 (0.0017)
+hpf           -0.057 (0.0023)    -0.046 (0.066)    -0.027 (0.069)   -0.038 (0.0023)    -0.023 (0.015)
+lsm              -0.037 (0.9)     -0.034 (0.98)     -0.014 (0.93)     -0.018 (0.37)    -0.024 (0.017)
+maineff         -0.052 (0.12)    -0.047 (0.051)     -0.022 (0.45)     -0.022 (0.13)  -0.031 (0.00097)
+lr_base       -0.063 (0.0052)  -0.063 (0.00027)   -0.034 (0.0052)    -0.033 (0.026)   -0.041 (0.0035)
+lr_pf          -0.056 (0.023)   -0.056 (0.0032)    -0.026 (0.031)    -0.024 (0.084)    -0.030 (0.033)
+gbt_nox        -0.019 (0.072)    -0.020 (0.016)     +0.015 (0.81)     -0.013 (0.21)   -0.042 (0.0022)
+gbt_pf         -0.028 (0.026)     -0.011 (0.16)     +0.012 (0.34)     +0.002 (0.51)   -0.046 (0.0041)
+gbt_pfgf        +0.004 (0.86)     +0.002 (0.44)     +0.027 (0.11)    +0.036 (0.011)     +0.006 (0.12)
+ease_gene    -0.057 (0.00045)    -0.062 (1e-05)  -0.053 (5.5e-06)    -0.029 (0.015)   -0.077 (0.0018)
+ease_tf      -0.057 (0.00037)  -0.062 (8.8e-06)  -0.053 (5.5e-06)   -0.042 (0.0069)   -0.077 (0.0018)
+aehead        -0.050 (0.0023)  -0.045 (0.00027)    -0.010 (0.015)    -0.010 (0.076)   -0.032 (0.0018)
+vaehead       -0.048 (0.0035)    -0.045 (6e-05)   -0.026 (0.0044)     -0.018 (0.27)  -0.039 (0.00016)
+pcahead        -0.045 (0.017)   -0.039 (0.0035)    -0.017 (0.053)     -0.013 (0.22)  -0.048 (0.00012)
+randhead      -0.065 (0.0003)  -0.063 (0.00019)   -0.031 (0.0025)   -0.038 (0.0075)   -0.071 (0.0005)
+basehead     -0.065 (0.00061)  -0.066 (0.00016)  -0.037 (0.00074)    -0.023 (0.088)   -0.049 (0.0018)
