@@ -197,4 +197,4 @@ edges per TF, fractions full (0.743), 0.6, 0.4, 0.2, 0.1, seeds 0-2, 4 cells; hy
   660 + 240 runs are present, test sets identical to `Test_set.csv`, per-TF means match the json to 3e-16. Corrections made above: the slide claim
   "within 0.03 of popularity at every cell/fraction" is wrong for hESC at 0.4 (19 of 20 points); the direction of the hESC comparison in section 2
   finding 3; `mlpnox` has no degree input; `scnogf` on mHSC-E is an early-stopping effect; significance of the 40%/20% label-efficiency claim
-  (mHSC-E at 0.4 and mESC at 0.2 are ties); EASE and caveat wording. Slide 8 ("scRegNet ignores expression") and slide "Our model vs scRegNet" in the Google deck, and the draft email, still carry the old wording.
+  (mHSC-E at 0.4 and mESC at 0.2 are ties); EASE and caveat wording. The five affected sentences on the "scRegNet ignores expression", "Our model vs scRegNet" and "Expression in our models" slides of the Google deck were corrected the same way.
