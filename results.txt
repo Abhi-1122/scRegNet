@@ -2165,3 +2165,5 @@ vaehead       -0.048 (0.0035)    -0.045 (6e-05)   -0.026 (0.0044)     -0.018 (0.
 pcahead        -0.045 (0.017)   -0.039 (0.0035)    -0.017 (0.053)     -0.013 (0.22)  -0.048 (0.00012)
 randhead      -0.065 (0.0003)  -0.063 (0.00019)   -0.031 (0.0025)   -0.038 (0.0075)   -0.071 (0.0005)
 basehead     -0.065 (0.00061)  -0.066 (0.00016)  -0.037 (0.00074)    -0.023 (0.088)   -0.049 (0.0018)
+
+2026-12-19 W24 scRegNet epoch cap (60 runs per arm): sc ran to 600 = 22, best val epoch 600 = 11; scgfonly ran to 600 = 46, best val epoch 600 = 31; sc best-at-cap runs, test within gain over last 100 epochs median 0.0037 (0.0007-0.0066)
