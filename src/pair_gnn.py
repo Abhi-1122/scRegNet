@@ -252,6 +252,7 @@ def parse():
     p.add_argument('--fold', type=int, default=0)
     p.add_argument('--label_frac', type=float, default=0.0, help='W24: >0 keeps random training rows per (TF, label) so training = this fraction of all labelled pairs (scRegNet split = ~0.74); 0 = all of Train_set')
     p.add_argument('--frac_seed', type=int, default=0, help='W24: seed of the --label_frac subsample (nested across fractions)')
+    p.add_argument('--pair_x', default='raw', choices=['raw', 'feat'], help='W26: expression matrix for the pearson/spearman pair inputs: raw = unmodified (default) | feat = the --feat variant (with --feat cellperm the correlations are shuffled too)')
     p.add_argument('--pair_feat', default='none', help='W24: comma list of label-free pair inputs to the decoder: pearson, spearman, motif')
     p.add_argument('--use_x', type=int, default=1, help='W24: 0 drops the expression node features (with --encoder none: Geneformer-only node vectors)')
     p.add_argument('--data_folder', default='data')
@@ -435,7 +436,7 @@ class PairGNN(nn.Module):
         return out + s.sw(sx).squeeze(1) if s.sw is not None else out
 
 
-def fit(a, D, dev, epochs, select):
+def fit(a, D, dev, epochs, select, *, initial=None, pretrain=False, validation_only=False):
     """Train one model. select=True: evaluate every eval_interval epochs on the validation slice,
     early-stop, keep the best epoch. select=False: train exactly `epochs` epochs, score test once."""
     torch.manual_seed(a.seed); np.random.seed(a.seed)
@@ -454,7 +455,7 @@ def fit(a, D, dev, epochs, select):
         got = [scalars.get(SimpleNamespace(**{**vars(a), 'scalar': k}), D) for k in kinds]
         S_ev, S_tr = [T(got[0][j] if len(kinds) == 1 else np.stack([g[j] for g in got], -1), torch.float32) for j in (0, 1)]
     if a.pair_feat != 'none':
-        PFm = T(pair_feats(a.pair_feat, D['x0'], D['path']), torch.float32)
+        PFm = T(pair_feats(a.pair_feat, D['x'] if a.pair_x == 'feat' else D['x0'], D['path']), torch.float32)
         S_ev = PFm if S_ev is None else torch.cat([S_ev if S_ev.dim() == 3 else S_ev[..., None], PFm], -1)
         S_tr = PFm if S_tr is None else torch.cat([S_tr if S_tr.dim() == 3 else S_tr[..., None], PFm], -1)
     w_u = None
@@ -524,6 +525,13 @@ def fit(a, D, dev, epochs, select):
         k2 = torch.zeros_like(keep); k2[order[keep[order] & (rank < a.hub_cap)]] = True
         return k2
 
+    motif_graph = None
+    if getattr(a, 'motif_graph', False):
+        # W22 motif_edges(D, 0), undirected. Only SAGE connectivity changes.
+        assert a.encoder == 'sage'
+        t, g = np.where(np.nan_to_num(np.load(D['path'] + 'motif/motif_hits.npy')) > 0)
+        motif_graph = T(sym_edges(np.stack([t[t != g], g[t != g]]), n), torch.long)
+
     def full_graph(drop=None, fold=None, train=False):
         keep = torch.ones(m, dtype=torch.bool, device=dev)
         if drop is not None and len(drop) > 0:
@@ -551,7 +559,7 @@ def fit(a, D, dev, epochs, select):
             return (pg if a.mp_graph == 'panda' else torch.cat([ei, pg], 1)), ew
         if a.encoder == 'npanda':
             return {r: g for r, g in zip('RCP', (ei, G_C, G_P)) if r in a.relations}, None
-        return ei, ew
+        return (motif_graph if motif_graph is not None else ei), ew
 
     tri_sup = tri
     if a.split == 'fixed':  # fixed graph/supervision split by undirected edge (so an edge and its reverse row never straddle the split)
@@ -571,6 +579,8 @@ def fit(a, D, dev, epochs, select):
         FM = {'expr': X, 'gf': Fe, 'stats': T(D['xs']) if D['xs'] is not None else None}[a.emb_feat]; ctx.d_feat = FM.shape[1]
     model = PairGNN(X.shape[1] + (a.pe_dim if a.pe != 'none' and a.pe_use == 'concat' else 0) + int(bool(a.deg_feat)), Fe.shape[1] if Fe is not None else 0, a, 0 if S_tr is None else (1 if S_tr.dim() == 2 else S_tr.shape[2]), ctx).to(dev)
     if a.encoder == 'lightgcn' and a.emb_feat != 'none': model.featmat = FM
+    if initial is not None:
+        model.load_state_dict(initial)
     groups = [{'params': [q for nm, q in model.named_parameters() if not nm.startswith('sw.') and not (a.encoder == 'lightgcn' and nm == 'emb.weight')]}]
     if a.dec_wd >= 0:  # W16: decoder-side parameters get their own weight decay
         is_dec = lambda nm: not nm.startswith(('sw.', 'convs.', 'emb.', 'proj.'))
@@ -588,9 +598,9 @@ def fit(a, D, dev, epochs, select):
             ctx.pe = PE_ev
             ei, ew = full_graph()
             ut, ug = model.nodes(X, Fe, ei, ew)
-            st = model.score(ut, ug, P_te, sc(S_ev, P_te)).cpu().numpy()
+            st = None if validation_only else model.score(ut, ug, P_te, sc(S_ev, P_te)).cpu().numpy()
             sv = model.score(ut, ug, P_va, sc(S_ev, P_va)).cpu().numpy() if with_val else None
-        return (metrics(y_va, sv, tf_va) if with_val else None), metrics(y_te, st, tf_te), st
+        return (metrics(y_va, sv, tf_va) if with_val else None), None if validation_only else metrics(y_te, st, tf_te), st
 
     tfu_all = np.unique(np.concatenate([tr.TF.values, te.TF.values]))
 
@@ -672,6 +682,8 @@ def fit(a, D, dev, epochs, select):
                     break
     if select:
         return hist, best
+    if pretrain:
+        return model.state_dict()
     _, t, st = evaluate(with_val=False)
     with torch.no_grad():
         model.eval()

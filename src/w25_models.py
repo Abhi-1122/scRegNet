@@ -21,6 +21,7 @@ from sklearn.metrics import roc_auc_score
 from sklearn.preprocessing import StandardScaler
 from src.pair_gnn import prepare, metrics, within_tf, pair_feats
 from analysis import w12_stat as W
+from analysis.w26_swap import swap
 
 warnings.filterwarnings('ignore')
 torch.set_num_threads(2)
@@ -238,17 +239,24 @@ def main():
     p.add_argument('--frac_seed', type=int, default=0)
     p.add_argument('--family', required=True, choices=list(FAMILIES))
     p.add_argument('--out', default='analysis/out/pair')
+    p.add_argument('--save_pred', type=int, default=0, help='W26: 1 = also score the swap test per arm and save test scores to <out>/<name>.npz')
     a = p.parse_args()
     t0 = time.time()
     c = context(a, need_gf=a.family == 'feat')
     res = dict(name=a.name, args=vars(a), arms={})
     y, tf = c['te'].Label.values, c['te'].TF.values
+    preds = {}
     for arm, r in {'stat': fam_stat, 'feat': fam_feat, 'ease': fam_ease, 'ae': fam_ae}[a.family](c, a).items():
         s = np.asarray(r['test'], dtype=np.float64)
         pt = {int(t): float(roc_auc_score(y[tf == t], s[tf == t])) for t in np.unique(tf) if 0 < y[tf == t].sum() < (tf == t).sum()}
         res['arms'][arm] = dict(test=metrics(y, s, tf), pertf=pt, cfg=r['cfg'], val=float(r['val']), n_train=len(c['tr_all']))
+        if a.save_pred:
+            res['arms'][arm]['swap'] = swap(c['te'][['TF', 'Target', 'Label']].reset_index(drop=True), s)
+            preds[arm] = s.astype(np.float32)
     res['minutes'] = (time.time() - t0) / 60
     os.makedirs(a.out, exist_ok=True)
+    if a.save_pred:
+        np.savez_compressed(f'{a.out}/{a.name}.npz', tf=tf, tgt=c['te'].Target.values, y=y, **preds)
     json.dump(res, open(f'{a.out}/{a.name}.json', 'w'))
     print(a.name, ' '.join(f"{k}={v['test']['within']:.3f}" for k, v in res['arms'].items()), f"{res['minutes']:.1f}min")
 

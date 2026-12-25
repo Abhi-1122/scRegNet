@@ -5,7 +5,7 @@ Branch: `winter-work` (cut from `complete-grn-inference`). The earlier log is in
 
 New sections go at the bottom.
 
-**Status (live):** 2026-12-18 23:30: W24 (section 1) and W25 (section 2) done: all 240 W25 jobs finished, no crashes. Correctness check by a subagent is next; no further experiments until the user reviews.
+**Status (live):** W27 complete (144 runs). W28 pilot complete (96 runs). Fresh-split validation paused before training.
 
 ---
 
@@ -204,3 +204,69 @@ edges per TF, fractions full (0.743), 0.6, 0.4, 0.2, 0.1, seeds 0-2, 4 cells; hy
 - 2026-12-19: second check of W25 (code, raw json, slides): no leakage or code errors found. Corrected above: `maineff` hESC range and mHSC-E 0.1,
   Pearson/Spearman claim limited to the boosted trees, `mlpnox` re-run seed counts, epoch-cap counts (22/46, not 17/37). Four bullets on the
   12th - 19th December slides corrected the same way.
+
+****** 26th dec ******
+
+## 3. Do models learn which TF regulates which gene? (W26, started 2026-12-25)
+
+**Goal.** Within-TF AUROC cannot tell a model that learns TF-specific targets from one that ranks genes by popularity.
+The swap test can: for TFs i, j and genes x, y with test labels i->x = 1, j->x = 0, i->y = 0, j->y = 1, the model is right when
+s(i,x) + s(j,y) > s(i,y) + s(j,x). Any score that is a TF term plus a gene term gets exactly 0.5. Accuracy = mean over TF pairs
+(`analysis/w26_swap.py`; margins within 1e-6 x max |score| count as ties, so float rounding of an additive score is not a preference).
+
+**Log.**
+- 2026-12-25: all 660 W24 runs scored (laptop 435, ada 225, computed on ada, only the csv pulled): `analysis/out/w26_swap_lap.csv`, `w26_swap_ada.csv`.
+- Every scRegNet-family arm (`sc`, `scnogf`, `scperm`, `scrand`, `scgfonly`) scores exactly 0.500 in every cell and fraction. This is structural:
+  scRegNet's published decoder (`src/models.py` `decode`, default `--type MLP`) is one linear layer over [TF embedding, target embedding], so its
+  logit is a TF term plus a gene term and every TF ranks the genes in the same order. The earlier 0.511 on hESC was float noise.
+- Baselines without training (`analysis/w26_base.py` -> `analysis/out/w26_base.csv`), accuracy at full / 0.1:
+  degree product (TF positives x gene positives, training subset): hESC 0.492 / 0.489, hHEP 0.591 / 0.547, mESC 0.538 / 0.525, mHSC-E 0.620 / 0.523.
+  Label-free pair inputs alone: motif max 0.608 / 0.628 / 0.556 / 0.632 (hESC / hHEP / mESC / mHSC-E); Pearson 0.456 / 0.531 / 0.497 / 0.567;
+  |Pearson| 0.474 / 0.483 / 0.507 / 0.430; Spearman 0.449 / 0.536 / 0.497 / 0.559.
+- Running: W25 models rerun with `--save_pred 1` as `w26s_*` (same seeds; within-TF AUROC reproduces W25 exactly in the smoke test);
+  shuffled-expression controls `w26_*_{hgpfperm,hgpfpermn,mlppfperm}_s*` (`hgpfperm` = SAGE + Geneformer + pair inputs with expression shuffled
+  across cells per gene in both the node features and the Pearson/Spearman inputs; `hgpfpermn` = node features only; `mlppfperm` = pair MLP, both).
+
+## 4. W27 target label efficiency (2026-12-26)
+
+Same-species pretraining and matched scratch runs at 10% and 20% target labels.
+
+W27 motif graph comparison on ADA. 48/48 complete.
+
+All 96 predictions checked against held-out rows. Mean across four cell types after averaging three seeds each. AP is average precision.
+
+| Model | Target % | AUROC | AP | Within-TF |
+|---|---:|---:|---:|---:|
+| Label graph scratch | 10 | .8741 | .7563 | .6764 |
+| Label graph transfer | 10 | .8742 | .7561 | .6888 |
+| Motif graph scratch | 10 | .8744 | .7577 | .6800 |
+| Motif graph transfer | 10 | .8745 | .7589 | .6892 |
+| Label graph scratch | 20 | .8879 | .7787 | .7111 |
+| Label graph transfer | 20 | .8899 | .7813 | .7205 |
+| Motif graph scratch | 20 | .8871 | .7785 | .7138 |
+| Motif graph transfer | 20 | .8890 | .7804 | .7218 |
+| W24 SAGE | 20 | .8919 | .7875 | .7206 |
+| scRegNet | 74.3 | .9060 | .8100 | .7392 |
+| EASE gene | 74.3 | .8869 | .7650 | .7464 |
+| DC-SBM | 74.3 | .9057 | .8154 | .7771 |
+| Logistic with pair features | 74.3 | .9040 | .8084 | .7544 |
+
+Neither transfer model beat scRegNet on any primary metric in any cell at either budget. At 20%, after excluding ordered pairs seen in source training, within-TF AUROC rose from .7115 to .7196 with label graph transfer and from .7140 to .7209 with motif graph transfer. Small improvements over matched scratch persist. W24 raw-profile SAGE remains competitive without source labels. The motif graph runs used GPUs and label graph runs used CPU. Small differences between graphs are exploratory on this single split. Full tables in analysis/out/w27_comparison.txt.
+
+### 40% extension, 2026-12-26
+
+All 48 additional runs verified. Equal-weight means over four cells and three seeds.
+
+| Model | Target % | AUROC | AP | Within-TF |
+|---|---:|---:|---:|---:|
+| Label graph scratch | 40 | .9015 | .8020 | .7487 |
+| Label graph transfer | 40 | .9023 | .8036 | .7519 |
+| Motif graph scratch | 40 | .9000 | .7998 | .7471 |
+| Motif graph transfer | 40 | .9017 | .8027 | .7495 |
+| W24 SAGE | 40 | .9045 | .8102 | .7544 |
+| scRegNet | 74.3 | .9060 | .8100 | .7392 |
+
+W24 SAGE exceeded full scRegNet on all three means in hESC and mESC. Motif transfer did so on hESC alone. Label graph transfer was higher within TF on three cells, but lower in pooled AUROC and AP on all four. After excluding source pairs, transfer increased mean within-TF AUROC from .7491 to .7514 on the label graph and .7473 to .7490 on the motif graph. On hHEP motif transfer raised within-TF AUROC to .7862 vs .7616 for W24 SAGE and .7870 for full scRegNet. Descriptive comparisons on one test split.
+
+## 5. W28 masked conditional logistic pilot
+96 runs including the interaction ablation. Four-cell mean AUROC, AP and within-TF AUROC were .8985/.7938/.7379 at 20%, .9064/.8084/.7572 at 30% and .9118/.8178/.7721 at 40%. At 40% all three means exceeded scRegNet at 74.3% in three cells. hHEP trailed on pooled AUROC and AP. The simulated masks ensure TF coverage. Performance on externally supplied incomplete profiles is unknown.
