@@ -276,10 +276,14 @@ def feat_variant(kind, x, raw):
     return StandardScaler().fit_transform(S).astype(np.float32)
 
 
-def prepare(a, dev):
+def prepare(a, dev, supplied=None):
     path = f'{a.data_folder}/{a.cell_type}/TFs+{a.num_TF}/'
-    tr = pd.read_csv(path + 'Train_set.csv', index_col=0)
-    te = pd.read_csv(path + 'Test_set.csv', index_col=0)
+    if supplied is None:
+        tr = pd.read_csv(path + 'Train_set.csv', index_col=0)
+        te = pd.read_csv(path + 'Test_set.csv', index_col=0)
+    else:
+        assert a.protocol == 'random' and not a.label_frac
+        tr, te = supplied
     expr_df = pd.read_csv(path + 'BL--ExpressionData.csv', index_col=0)
     x = StandardScaler().fit_transform(expr_df.values.T).T.astype(np.float32)  # same as src.utils.load_data
     n = x.shape[0]

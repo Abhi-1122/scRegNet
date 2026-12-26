@@ -5,7 +5,7 @@ Branch: `winter-work` (cut from `complete-grn-inference`). The earlier log is in
 
 New sections go at the bottom.
 
-**Status (live):** W27 complete (144 runs). W28 pilot complete (96 runs). Fresh-split validation paused before training.
+**Status (live):** W29 step 3 complete. Target and mixture experiments logged (720 scores). Sampling and supervision checks remain paused.
 
 ---
 
@@ -205,7 +205,7 @@ edges per TF, fractions full (0.743), 0.6, 0.4, 0.2, 0.1, seeds 0-2, 4 cells; hy
   Pearson/Spearman claim limited to the boosted trees, `mlpnox` re-run seed counts, epoch-cap counts (22/46, not 17/37). Four bullets on the
   12th - 19th December slides corrected the same way.
 
-****** 26th dec ******
+****** 19th dec ******
 
 ## 3. Do models learn which TF regulates which gene? (W26, started 2026-12-25)
 
@@ -223,9 +223,33 @@ s(i,x) + s(j,y) > s(i,y) + s(j,x). Any score that is a TF term plus a gene term 
   degree product (TF positives x gene positives, training subset): hESC 0.492 / 0.489, hHEP 0.591 / 0.547, mESC 0.538 / 0.525, mHSC-E 0.620 / 0.523.
   Label-free pair inputs alone: motif max 0.608 / 0.628 / 0.556 / 0.632 (hESC / hHEP / mESC / mHSC-E); Pearson 0.456 / 0.531 / 0.497 / 0.567;
   |Pearson| 0.474 / 0.483 / 0.507 / 0.430; Spearman 0.449 / 0.536 / 0.497 / 0.559.
-- Running: W25 models rerun with `--save_pred 1` as `w26s_*` (same seeds; within-TF AUROC reproduces W25 exactly in the smoke test);
-  shuffled-expression controls `w26_*_{hgpfperm,hgpfpermn,mlppfperm}_s*` (`hgpfperm` = SAGE + Geneformer + pair inputs with expression shuffled
-  across cells per gene in both the node features and the Pearson/Spearman inputs; `hgpfpermn` = node features only; `mlppfperm` = pair MLP, both).
+- 2026-12-26. Completed all 240 W25 reruns with saved predictions and all 180 shuffled-expression controls.
+  Full results in `analysis/out/w26_report.txt` and `analysis/out/w26_swap_all.csv`.
+
+**Expression controls.** Each entry is the three-seed mean swap accuracy with real expression minus
+the mean after independently shuffling each gene across cells. Positive values favour real expression.
+“Both” means shuffling node profiles and recomputing Pearson and Spearman from the shuffled profiles.
+“Nodes” keeps the original correlations. Motifs and Geneformer inputs stayed fixed.
+
+| Model and inputs shuffled | Cell | 10% | 20% | 40% | 60% | 74.3% |
+|---|---|---:|---:|---:|---:|---:|
+| SAGE, both | hESC | 0.0034 | 0.0266 | 0.0022 | 0.0132 | 0.0081 |
+| SAGE, both | hHEP | 0.0608 | 0.0229 | 0.0088 | 0.0131 | -0.0077 |
+| SAGE, both | mESC | 0.0132 | 0.0169 | 0.0079 | -0.0039 | 0.0091 |
+| SAGE, both | mHSC-E | 0.0630 | 0.0116 | -0.0001 | 0.0108 | 0.0218 |
+| SAGE, nodes | hESC | -0.0016 | 0.0281 | 0.0051 | 0.0134 | 0.0065 |
+| SAGE, nodes | hHEP | 0.0346 | 0.0049 | 0.0062 | 0.0089 | -0.0058 |
+| SAGE, nodes | mESC | 0.0133 | 0.0170 | 0.0070 | -0.0037 | 0.0075 |
+| SAGE, nodes | mHSC-E | 0.0610 | 0.0199 | -0.0053 | 0.0083 | 0.0190 |
+| Pair MLP, both | hESC | -0.0107 | 0.0072 | -0.0176 | -0.0011 | 0.0258 |
+| Pair MLP, both | hHEP | 0.0292 | 0.0181 | 0.0182 | 0.0109 | 0.0183 |
+| Pair MLP, both | mESC | 0.0435 | 0.0354 | 0.0339 | 0.0177 | 0.0193 |
+| Pair MLP, both | mHSC-E | 0.0221 | -0.0068 | 0.0202 | 0.0113 | 0.0113 |
+
+At 10%, shuffling both inputs reduced SAGE swap accuracy from 0.576 to 0.515 on hHEP and
+from 0.627 to 0.564 on mHSC-E. At 74.3%, the largest SAGE drop was 0.022 on mHSC-E.
+The pair MLP benefited most consistently on mESC across all five budgets. These differences
+measure sensitivity to expression alignment on the swap task, not causal regulation.
 
 ## 4. W27 target label efficiency (2026-12-26)
 
@@ -269,4 +293,95 @@ All 48 additional runs verified. Equal-weight means over four cells and three se
 W24 SAGE exceeded full scRegNet on all three means in hESC and mESC. Motif transfer did so on hESC alone. Label graph transfer was higher within TF on three cells, but lower in pooled AUROC and AP on all four. After excluding source pairs, transfer increased mean within-TF AUROC from .7491 to .7514 on the label graph and .7473 to .7490 on the motif graph. On hHEP motif transfer raised within-TF AUROC to .7862 vs .7616 for W24 SAGE and .7870 for full scRegNet. Descriptive comparisons on one test split.
 
 ## 5. W28 masked conditional logistic pilot
-96 runs including the interaction ablation. Four-cell mean AUROC, AP and within-TF AUROC were .8985/.7938/.7379 at 20%, .9064/.8084/.7572 at 30% and .9118/.8178/.7721 at 40%. At 40% all three means exceeded scRegNet at 74.3% in three cells. hHEP trailed on pooled AUROC and AP. The simulated masks ensure TF coverage. Performance on externally supplied incomplete profiles is unknown.
+96 runs including the interaction ablation. Four-cell mean AUROC, AP and within-TF AUROC were .8985/.7938/.7379 at 20%, .9064/.8084/.7572 at 30% and .9118/.8178/.7721 at 40%. At 40%, the conditional model exceeded 74.3% scRegNet on all three metrics in hESC, mESC and mHSC-E. hHEP trailed on pooled AUROC and AP. The simulated masks ensure TF coverage. Performance on externally supplied incomplete profiles is unknown.
+
+**Comparison with original SAGE.** Each row averages three seeds per cell, then weights the four
+cells equally. SAGE is W24 `herogfpf`, with Geneformer and pair features. Swap accuracy is supplementary.
+W24 did not include a 30% SAGE run.
+
+| Model | Target labels | AUROC | AP | Within-TF AUROC | Swap |
+|---|---:|---:|---:|---:|---:|
+| SAGE | 10% | 0.8759 | 0.7610 | 0.6877 | 0.5881 |
+| Conditional | 10% | 0.8842 | 0.7691 | 0.7052 | 0.6278 |
+| SAGE | 20% | 0.8919 | 0.7875 | 0.7206 | 0.6045 |
+| Conditional | 20% | 0.8985 | 0.7938 | 0.7379 | 0.6552 |
+| Conditional | 30% | 0.9064 | 0.8084 | 0.7572 | 0.6842 |
+| SAGE | 40% | 0.9045 | 0.8102 | 0.7544 | 0.6546 |
+| Conditional | 40% | 0.9118 | 0.8178 | 0.7721 | 0.7001 |
+| Without TF-to-TF matrix | 40% | 0.9089 | 0.8122 | 0.7607 | 0.6709 |
+| SAGE | 74.3% | 0.9154 | 0.8281 | 0.7893 | 0.7084 |
+| scRegNet | 74.3% | 0.9060 | 0.8100 | 0.7392 | 0.5000 |
+
+The conditional model scored higher than SAGE on all four averages at each matched budget.
+At 40%, swap accuracy was 0.7001 versus 0.6546 for SAGE, slightly below SAGE at 74.3% (0.7084).
+Removing the learned TF-to-TF matrix reduced within-TF AUROC by 0.0114 and swap accuracy by
+0.0292. The ablation retained TF-specific slopes and aggregate evidence from other TFs.
+These are descriptive comparisons on one fixed split. Sources are the W24 refit scores,
+`analysis/out/w26_swap_all.csv` and `analysis/out/w28_astra.csv`.
+
+- 2026-12-26: slides for 19th - 26th December appended to the Research Presentation deck (prefix w1226_, 15 slides: title, this week's work, swap test, scRegNet at 0.5, swap table, SAGE vs simple models, shuffled expression, transfer, why a new model, TF example table, conditional model, results table, findings, open checks, ThankYou).
+
+****** 26th dec ******
+
+## 6. W29 validation of the W28 model on fresh splits
+
+Reproduced all 96 pilot records without passing test labels to the predictor. Five new splits per cell completed. The study uses the same four TFs+500 datasets.
+
+**Correctness.** The original 96 records reproduced to 1e-9 on all reported metrics. Deliberate overlap triggered rejection. Flipping test labels left predictions identical on split 0 of all four cells. A global training-label permutation at 40% gave within-TF AUROC 0.487–0.510 across cell means. Every TF had supplied rows. Of 905 TF-by-split instances, 56/39/26 had no supplied positive at 20/30/40%. TFs without any supplied rows are unsupported. The model consumes both supplied positives and benchmark negatives.
+
+**Frozen and tuned model.** Four-cell means over five fresh random splits. Validation selected matrix and TF-slope shrinkage within each label budget. All 540 local results complete.
+
+| Arm | Budget | AUROC | AP | Within-TF |
+|---|---:|---:|---:|---:|
+| Frozen | 20% | .8975 | .7929 | .7376 |
+| Tuned | 20% | .8962 | .7906 | .7347 |
+| Frozen | 30% | .9065 | .8103 | .7606 |
+| Tuned | 30% | .9051 | .8082 | .7585 |
+| Frozen | 40% | .9126 | .8216 | .7775 |
+| Tuned | 40% | .9113 | .8190 | .7759 |
+
+**Ablations.** At 40%, removing aggregate count features reduced within-TF AUROC to .7527, positive-only neighbourhood evidence to .7510, removing the matrix to .7647, sharing all feature slopes to .7662, removing motifs to .7671, removing correlations to .7730, and removing both pair inputs to .7614. The matrix gain rose from .0028 at 20% to .0128 at 40%. Restricting comparisons to the same TF and identical training target-positive count gave .6859 vs .6608 without the matrix at 40%, covering 83.3% of test positives on average. Dropping reverse training pairs gave .7778.
+
+**Biological checks.** After Holm correction across 16 TF-identity permutation tests, symmetric learned weights associated with held-out target correlation in all cells, STRING scores ≥0.7 in hESC, mESC and mHSC-E, and experimental-channel support in hESC and mESC. No family association survived. Empirical training TF correlations predicted held-out target correlation better than learned weights in all cells on the same eligible pairs. These are associations, not physical interactions. See analysis/out/w28check/biology.csv and overlap.csv.
+
+**Prior art.** Dependency networks and GRN collaborative filtering predate W28. The novelty assessment is in analysis/W28_NOVELTY.md. No priority claim for the formulation.
+
+**Retrained references.** All 80 ADA runs completed. Train and test digests matched across methods. SAGE scored .8923/.7857/.7181 at 20%, .9011/.8018/.7485 at 30% and .9064/.8109/.7625 at 40% (AUROC/AP/within-TF). Full scRegNet scored .9075/.8155/.7541. Four of 20 scRegNet fits selected epoch 600, the cap.
+
+**40% versus full scRegNet.** Frozen model gains were .0051/.0062/.0235, winning 15/20, 11/20 and 18/20 paired cell-splits respectively. All three means improved in hESC and mESC. hHEP improved only within TF. mHSC-E trailed on AP by .0014. All four cells improved within TF. All three metrics improved against matched SAGE in all four cells at 40%.
+
+**Uncertainty.** None of 18 primary cell-level comparisons survived Holm correction. Four cell types permit a minimum two-sided sign-flip p of .125. Exploratory paired TF tests against scRegNet survived Holm correction for the mESC gain at 40% and hHEP loss at 20%. TFs share targets. Fresh splits reuse the same four networks and do not establish external generalization or assay savings. See analysis/W28_VALIDATION.md.
+
+## 7. W29 biological priors for TF interactions (step 3)
+
+Completed 540 fits across four cells, five existing validation splits and three budgets. All 60 frozen W28 controls reproduced the original logits to 1e-9. The joint model adds learned motif-profile, STRING and Geneformer terms to the directed TF matrix.
+
+| Model | Labels | AUROC | AP | Within-TF AUROC |
+|---|---:|---:|---:|---:|
+| Frozen | 20% | .89749 | .79292 | .73760 |
+| Joint prior | 20% | .89773 | .79323 | .73863 |
+| Frozen | 30% | .90650 | .81030 | .76061 |
+| Joint prior | 30% | .90674 | .81049 | .76143 |
+| Frozen | 40% | .91262 | .82164 | .77753 |
+| Joint prior | 40% | .91284 | .82159 | .77842 |
+| scRegNet | ~74% | .90750 | .81546 | .75405 |
+
+Within-TF gains from the joint prior were .00104, .00082 and .00088. STRING alone contributed most of the observed low-budget gain (.73851 and .76140 at 20% and 30%). Geneformer alone, adaptive shrinkage and graph smoothing did not consistently improve the frozen model. Correctly aligned joint priors beat shuffled priors on mean within-TF AUROC at all budgets. No cell-level difference survived Holm correction. At 30%, pooled AUROC and AP still trail full scRegNet. The extension did not reduce the budget required to beat all three reference means. Full tables in analysis/out/w29prior/report.txt.
+
+### W29 step 3 follow-up — target features and Gaussian mixtures
+
+360 target-model fits, 280 GMM comparison rows including controls and 80 hybrid scores. These share five masks per cell. All 720 numeric records are present once. The primary target model uses expression, motif and Geneformer target profiles with shared and TF-specific coefficients. The combined arm adds nonlinear count effects. The hybrid combines that arm with both GMM predictions.
+
+| Model | Target labels | AUROC | AP | Within-TF |
+|---|---:|---:|---:|---:|
+| scRegNet | ~74% | .90750 | .81546 | .75405 |
+| W28 | 20% | .89749 | .79292 | .73760 |
+| Target | 20% | .90233 | .80208 | .74686 |
+| Hybrid | 20% | .90373 | .80430 | .75222 |
+| W28 | 30% | .90650 | .81030 | .76061 |
+| W28 + two GMM scores | 30% | .90795 | .81349 | .77422 |
+| Target | 30% | .91010 | .81691 | .76853 |
+| Target + nonlinear counts | 30% | .91110 | .81778 | .77061 |
+| Hybrid | 30% | .91167 | .81894 | .77637 |
+
+At 30%, the primary target model and the follow-up hybrid improved all three metrics over W28 on each of 20 paired cell-splits. The hybrid exceeded full scRegNet in 15/20 AUROC, 12/20 AP and 16/20 within-TF comparisons. Three of four cell types improved on all three five-split means. hHEP trailed on AUROC and AP. No gain survived cell-level Holm correction. The 20% hybrid still trailed full scRegNet. This is exploratory because the new models reused the validation masks. See analysis/W29_TARGET.md.
